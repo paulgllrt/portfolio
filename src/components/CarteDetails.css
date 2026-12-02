@@ -46,3 +46,14 @@
   font-family: var(--f-mono);
   font-size: 0.875rem;
 }
+
+@media (max-width: 759px), (max-height: 520px) {
+  .carte-details__texte,
+  .carte-details__meta dd {
+    font-size: 1rem;
+  }
+
+  .carte-details__meta dt {
+    font-size: 0.8125rem;
+  }
+}

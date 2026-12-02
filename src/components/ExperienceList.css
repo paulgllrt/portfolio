@@ -104,22 +104,34 @@
 .experience__diaporama {
   min-width: 0;
   margin-top: 1.5rem;
+  container-type: inline-size;
+}
+
+/* Cadre de la hauteur de la plus grande image : pas de saut entre deux images ; image et légende restent groupées, au centre. */
+.experience__diaporama .carrousel__scene {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100cqw / var(--ratio, 1.3333) + var(--legende, 4.5rem));
 }
 
 .experience__capture {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: var(--ratio, auto);
   max-height: 70vh;
   object-fit: contain;
   object-position: center;
 }
 
 .experience__visuels .experience__capture {
-  /* Cadre de hauteur fixe : le survol d'une puce change l'image sans faire sauter la page. */
-  aspect-ratio: 4 / 3;
   max-height: none;
+}
+
+.experience__visuels {
+  /* Le survol d'une puce change l'image sans faire sauter la page. */
+  --ratio: 1.3333;
+  --legende: 3.25rem;
 }
 
 .experience__visuels {
@@ -129,7 +141,6 @@
 }
 
 .experience__visuels .experience__legende {
-  min-height: 3em;
   font-size: 0.9375rem;
   line-height: 1.5;
   font-weight: 400;

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Carte } from '../content';
 import { prefersReducedMotion } from '../map/colors';
 import { assetUrl } from './assetUrl';
@@ -29,6 +29,14 @@ function CarteVideo({ video, poster, titre }: { video: string; poster: string; t
   const [auto] = useState(() => !prefersReducedMotion());
   const [lecture, setLecture] = useState(auto);
 
+  // Proportion de l'affiche : le cadre a sa hauteur avant que la vidéo ait chargé ses métadonnées.
+  const [ratio, setRatio] = useState<number | null>(null);
+  useEffect(() => {
+    const image = new Image();
+    image.onload = () => setRatio(image.naturalWidth / image.naturalHeight);
+    image.src = assetUrl(poster);
+  }, [poster]);
+
   const basculer = () => {
     const el = ref.current;
     if (!el) return;
@@ -48,6 +56,7 @@ function CarteVideo({ video, poster, titre }: { video: string; poster: string; t
         preload="metadata"
         poster={assetUrl(poster)}
         aria-label={titre}
+        style={ratio ? { aspectRatio: ratio } : undefined}
         onPlay={() => setLecture(true)}
         onPause={() => setLecture(false)}
       >

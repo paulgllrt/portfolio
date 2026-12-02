@@ -31,3 +31,18 @@
     max-height: calc(100vh - 12rem);
   }
 }
+
+@media (max-width: 759px) {
+  .carte-video__media,
+  .lightbox--cote .carte-video__media {
+    height: auto;
+    max-height: none;
+  }
+}
+
+@media (max-height: 520px) and (min-width: 760px) {
+  .lightbox--cote .carte-video__media {
+    height: auto;
+    max-height: calc(100dvh - 9.5rem);
+  }
+}

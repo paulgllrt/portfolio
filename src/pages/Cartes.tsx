@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { assetUrl } from '../components/assetUrl';
 import { CarteDetails } from '../components/CarteDetails';
@@ -34,29 +34,39 @@ export function Cartes() {
     .filter((c) => String(c.annee) === edition)
     .sort((a, b) => a.jour - b.jour);
 
-  const [ouverte, setOuverte] = useState<number | null>(() =>
-    demandee ? visibles.findIndex((c) => c.id === demandee.id) : null,
-  );
-  const carteOuverte = ouverte === null ? undefined : visibles[ouverte];
-  const onLightbox = useCallback((index: number | null) => setOuverte(index), []);
+  // L'adresse est la source de vérité : la modale suit chaque changement de route.
+  const ouverte = demandee ? visibles.findIndex((c) => c.id === demandee.id) : -1;
+  const carteOuverte = ouverte >= 0 ? visibles[ouverte] : undefined;
 
+  const ouvrir = useCallback(
+    (index: number | null) => {
+      setSearchParams(
+        (precedents) => {
+          const suivants = new URLSearchParams(precedents);
+          const carte = index === null ? undefined : visibles[index];
+          if (carte) {
+            suivants.set('carte', carte.id);
+            suivants.set('annee', String(carte.annee));
+          } else {
+            suivants.delete('carte');
+          }
+          return suivants;
+        },
+        { replace: true },
+      );
+    },
+    // `visibles` est recalculé à chaque rendu depuis `edition`.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [edition, setSearchParams],
+  );
+
+  // `/cartes/<id>` est converti en `/cartes?carte=<id>`.
   useEffect(() => {
-    if (!demandee) return;
-    // Le paramètre est consommé : fermer la modale ne la rouvre pas.
-    if (idChemin) {
-      navigate(`/cartes?annee=${demandee.annee}`, { replace: true });
-      return;
-    }
-    setSearchParams(
-      (precedents) => {
-        const suivants = new URLSearchParams(precedents);
-        suivants.delete('carte');
-        suivants.set('annee', String(demandee.annee));
-        return suivants;
-      },
-      { replace: true },
-    );
-  }, [demandee, idChemin, navigate, setSearchParams]);
+    if (!idChemin) return;
+    const carte = cartes.find((c) => c.id === idChemin);
+    const cible = carte ? `/cartes?carte=${carte.id}&annee=${carte.annee}` : '/cartes';
+    navigate(cible, { replace: true });
+  }, [idChemin, navigate]);
 
   const majParametre = (cle: string, valeur: string) => {
     const suivants = new URLSearchParams(searchParams);
@@ -83,12 +93,12 @@ export function Cartes() {
         />
       </div>
 
-      <CartesGrille cartes={visibles} onOpen={setOuverte} />
+      <CartesGrille cartes={visibles} onOpen={ouvrir} />
 
       <Lightbox
         total={visibles.length}
-        index={ouverte}
-        onChange={onLightbox}
+        index={carteOuverte ? ouverte : null}
+        onChange={ouvrir}
         src={carteOuverte ? assetUrl(carteOuverte.image) : undefined}
         media={
           carteOuverte && (

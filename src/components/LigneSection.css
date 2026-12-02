@@ -42,7 +42,6 @@
 }
 
 .ligne-liste {
-  max-width: 70ch;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -81,15 +80,7 @@
   grid-template-columns: 160px minmax(0, 28fr) minmax(0, 40fr) minmax(0, 22fr);
 }
 
-.ligne-liste.a-logos {
-  max-width: 60rem;
-}
-
 /* Sans période, la colonne d'intitulés prend la place de la colonne des dates. */
-.ligne-liste.sans-periode {
-  max-width: 60rem;
-}
-
 .ligne-liste.sans-periode .ligne-liste__item {
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
 }

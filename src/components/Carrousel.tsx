@@ -114,13 +114,15 @@ export function Carrousel({
         departX.current = null;
       }}
     >
-      <img
-        className={imageClassName}
-        src={assetUrl(src)}
-        alt={alts?.[index] ?? `${titre}, image ${index + 1} sur ${total}`}
-        loading="lazy"
-      />
-      {legende?.(index)}
+      <div className="carrousel__scene">
+        <img
+          className={imageClassName}
+          src={assetUrl(src)}
+          alt={alts?.[index] ?? `${titre}, image ${index + 1} sur ${total}`}
+          loading="lazy"
+        />
+        {legende?.(index)}
+      </div>
       {compact ? (
         <div className="carrousel__barre carrousel__barre--compact">
           <button
