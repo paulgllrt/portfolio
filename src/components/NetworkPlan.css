@@ -1,0 +1,173 @@
+.network-plan {
+  position: relative;
+  min-height: 20rem;
+}
+
+.network-plan.is-pending {
+  visibility: hidden;
+}
+
+.network-plan__svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+}
+
+/* Tracés */
+
+.np-tronc {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.np-trace,
+.np-ligne {
+  transition: opacity 150ms ease;
+}
+
+.np-trace[data-attenuee='true'],
+.np-ligne[data-attenuee='true'] {
+  opacity: 0.4;
+}
+
+.np-trace__ligne {
+  fill: none;
+  stroke: var(--ligne);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.np-trace__station {
+  fill: var(--sheet);
+  stroke: var(--ligne);
+  stroke-width: 6;
+}
+
+.np-trace__correspondance {
+  fill: var(--sheet);
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+/* Textes HTML posés sur le plan */
+
+.np-ligne__nom,
+.np-station {
+  position: absolute;
+  margin: 0;
+}
+
+.np-ligne__bouton {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 0.375rem;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--f-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.np-ligne__bouton[aria-expanded='true'] .np-ligne__libelle {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+/* Vrai bouton visible : cible de 44 px, texte --ink sur --paper (contraste > 4,5:1). */
+.np-ligne__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* Même largeur ouvert ou fermé : la ligne titre + bouton coupe aux mêmes endroits. */
+  min-width: 6.75rem;
+  min-height: 44px;
+  padding: 0 0.375rem;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--paper);
+  font-family: var(--f-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.np-ligne__bouton:hover .np-ligne__action {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.np-ligne__bouton:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.np-ligne__stations {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.np-station {
+  padding-bottom: 0.25rem;
+}
+
+.np-station__titre {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.np-station__sous-titre {
+  margin-top: 0.125rem;
+  line-height: 1.35;
+}
+
+.np-station__meta {
+  margin-top: 0.25rem;
+  line-height: 1.35;
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.np-station__periodes {
+  margin-top: 0.25rem;
+}
+
+@media print {
+  .np-ligne__action {
+    display: none;
+  }
+
+  .network-plan {
+    zoom: 0.7;
+    break-inside: avoid;
+  }
+
+  .network-plan.is-pending {
+    visibility: visible;
+  }
+
+  .np-trace[data-attenuee='true'],
+  .np-ligne[data-attenuee='true'] {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,187 @@
+.site-header {
+  position: relative;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: var(--header-height);
+}
+
+.site-header__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-block: 0.5rem;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.site-header__name {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.1;
+}
+
+.site-header__signature {
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.site-header__statut {
+  white-space: nowrap;
+}
+
+.site-header__point {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 0.4em;
+  border-radius: 50%;
+  background: var(--c-savoirs);
+  vertical-align: baseline;
+}
+
+.site-header__toggle {
+  display: none;
+}
+
+@media (max-width: 39.99rem) {
+  .site-header__brand {
+    gap: 0;
+    padding-block: 0.25rem;
+  }
+
+  .site-header__statut {
+    display: block;
+  }
+
+  .site-header__sep {
+    display: none;
+  }
+}
+
+@media (max-width: 24rem) {
+  .site-header__signature {
+    font-size: 0.6875rem;
+  }
+}
+
+.site-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 44px;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-nav__link:hover,
+.site-nav__link[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-color: var(--rubrique);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+.site-nav__link[aria-current='page'] {
+  text-decoration-thickness: 3px;
+}
+
+.site-nav__pastille {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--rubrique);
+  border-radius: 50%;
+  background: var(--station);
+}
+
+.site-nav__pastille.is-empty {
+  display: none;
+}
+
+@media (max-width: 52rem) {
+  .site-header__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    background: var(--sheet);
+  }
+
+  .site-header__toggle:hover {
+    border-color: var(--ink);
+  }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+  }
+
+  .site-header.is-open .site-nav {
+    display: block;
+  }
+
+  .site-nav__list {
+    position: relative;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
+    padding-inline: var(--gutter);
+  }
+
+  /* Tronçon de ligne qui relie les stations du menu. */
+  .site-nav__list::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--gutter) + 6px);
+    /* Du centre de la 1re station à celui de la dernière (lignes de 48 px). */
+    top: 24px;
+    bottom: 24px;
+    width: 2px;
+    background: var(--line);
+  }
+
+  .site-nav__item + .site-nav__item {
+    border-top: 1px solid var(--rule);
+  }
+
+  .site-nav__link {
+    position: relative;
+    display: flex;
+    gap: 0.875rem;
+    min-height: 48px;
+  }
+
+  .site-nav__pastille.is-empty {
+    display: block;
+    visibility: hidden;
+  }
+}

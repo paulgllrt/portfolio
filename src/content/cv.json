@@ -1,0 +1,166 @@
+{
+  "recherche": "À l'écoute d'opportunités (CDI, CDD…) en géomatique, à Nantes",
+  "pdf": "cv.pdf",
+  "lignes": [
+    {
+      "id": "experience",
+      "nom": "Expérience",
+      "couleur": "--c-realisations",
+      "stations": [
+        {
+          "id": "sncf",
+          "titre": "SNCF Connect & Tech",
+          "sousTitre": "Géomaticien · Nantes",
+          "periode": "stage M2 mars–sept. 2025, puis CDD depuis oct. 2025",
+          "lieu": "Nantes",
+          "parcoursId": "nantes-sncf",
+          "points": [
+            "Cartographie : fonds de carte vectoriels souverains (Shortbread, Protomaps, OpenMapTiles), en production sur 300 TGV InOui, avec les Product Designers.",
+            "Data & Open Source : plus de 2 700 objets intégrés dans OSM (Python, R), contrôle qualité automatisé.",
+            "Référent OSM et rayonnement : formation et présentations techniques, intervention à State of the Map (« Style-as-Code »), cartographie indoor (Planetiler)."
+          ],
+          "periodes": ["oct. 2025 – auj. · CDD", "mars – sept. 2025 · Stage M2"]
+        },
+        {
+          "id": "geovelo",
+          "titre": "Geovelo",
+          "sousTitre": "Stage SIG & Data OSM · Tours",
+          "periode": "mars – juillet 2024",
+          "lieu": "Tours",
+          "parcoursId": "tours-geovelo",
+          "points": [
+            "Gestion du référentiel cyclable : structuration et qualification de données spatiales complexes sous JOSM / OpenStreetMap.",
+            "Automatisation du reporting client : scripts Python/QGIS pour générer des analyses statistiques et des indicateurs de performance territoriaux."
+          ],
+          "periodes": ["mars – juil. 2024 · Stage"]
+        }
+      ]
+    },
+    {
+      "id": "formation",
+      "nom": "Formation",
+      "couleur": "--c-parcours",
+      "stations": [
+        {
+          "id": "master",
+          "titre": "Master GéoNum",
+          "sousTitre": "Lyon 2 & Saint-Étienne · mention Bien",
+          "periode": "2023 – 2025",
+          "lieu": "Lyon · Saint-Étienne",
+          "parcoursId": "lyon-m2",
+          "logo": "logos/geonum.png",
+          "logoLargeur": 1418,
+          "logoHauteur": 1418,
+          "logoAlt": "Master GéoNum",
+          "periodes": ["2024 – 2025 · M2 Lyon", "2023 – 2024 · M1 St-Étienne"],
+          "parcoursIdsSupplementaires": ["saint-etienne-m1"],
+          "detailTitres": ["M2 · Lyon 2", "M1 · Saint-Étienne"],
+          "liensExternes": [
+            {
+              "libelle": "Site du master",
+              "url": "https://mastergeonum.org"
+            },
+            {
+              "libelle": "Programme M1 (PDF)",
+              "url": "https://mastergeonum.org/wp-content/uploads/2024/09/contenuscoursm1_prov2024-2025.pdf"
+            },
+            {
+              "libelle": "Programme M2 (PDF)",
+              "url": "https://mastergeonum.org/wp-content/uploads/2025/09/maquetteenseignements_m2geonum2025_26.pdf"
+            }
+          ]
+        },
+        {
+          "id": "licence",
+          "titre": "Licence Géographie & Aménagement",
+          "sousTitre": "Nantes Université",
+          "periode": "2019 – 2022",
+          "lieu": "Nantes",
+          "parcoursId": "nantes-licence",
+          "logo": "logos/nantes-universite-light.png",
+          "logoSombre": "logos/nantes-universite-dark.png",
+          "logoLargeur": 589,
+          "logoHauteur": 152,
+          "logoAlt": "Nantes Université",
+          "periodes": ["2019 – 2022"]
+        }
+      ]
+    },
+    {
+      "id": "competences",
+      "nom": "Compétences",
+      "couleur": "--c-savoirs",
+      "stations": [
+        {
+          "id": "sig",
+          "titre": "SIG & conception cartographique",
+          "points": [
+            "QGIS, ArcGIS, MapLibre GL JS, GeoServer, Leaflet, Adobe Illustrator",
+            "Relevés GNSS / RTK (Centipede), photogrammétrie, accessibilité des cartes"
+          ]
+        },
+        {
+          "id": "bdd",
+          "titre": "Bases de données & data engineering",
+          "points": [
+            "PostgreSQL / PostGIS, FME, GDAL/OGR, OpenStreetMap, Planetiler",
+            "PMTiles / GeoJSON, flux OGC (WMS/WFS)"
+          ]
+        },
+        {
+          "id": "dev",
+          "titre": "Développement & scripting",
+          "points": ["Python, R / RStudio, SQL / PL/pgSQL", "JavaScript, React, HTML/CSS, Bash"]
+        },
+        {
+          "id": "outils",
+          "titre": "Outils & infrastructure",
+          "points": [
+            "Gestion de projet SIG, méthodes agiles",
+            "Git / GitLab CI, Docker, Linux / CLI"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interets",
+      "nom": "Intérêts",
+      "couleur": "--c-cartes",
+      "stations": [
+        {
+          "id": "endurance",
+          "titre": "Sports d’endurance",
+          "sousTitre": "triathlon, course à pied et vélo"
+        },
+        {
+          "id": "ecologie",
+          "titre": "Écologie et mobilités douces",
+          "liens": [
+            {
+              "texte": "Réalisation : référentiel cyclable",
+              "chemin": "/realisations/referentiel-cyclable"
+            },
+            {
+              "texte": "J26 · Toutes les rivières n'ont pas le même été",
+              "chemin": "/cartes?carte=2026-j26"
+            }
+          ]
+        },
+        {
+          "id": "art",
+          "titre": "Art moderne et contemporain",
+          "liens": [
+            {
+              "texte": "J25 · Is this a map ?",
+              "chemin": "/cartes?carte=2026-j25"
+            },
+            {
+              "texte": "J06 · La carte du Tour Vintage",
+              "chemin": "/cartes?carte=2026-j06"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

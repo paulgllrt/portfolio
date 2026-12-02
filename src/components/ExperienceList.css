@@ -1,0 +1,205 @@
+.experiences {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.experiences > li {
+  padding-block: 1.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.experiences > li:first-child {
+  padding-top: 0.5rem;
+}
+
+.experience__poste {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.experience__entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.experience__structure {
+  margin-top: 0.5rem;
+  font-family: var(--f-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.experience__pastille {
+  display: inline-flex;
+  flex: none;
+}
+
+.experience__meta {
+  margin-top: 0.25rem;
+  font-family: var(--f-mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.experience__texte {
+  margin-top: 1rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--ink) 78%, var(--paper));
+}
+
+.experience__sous-titre {
+  margin-top: 1.25rem;
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.experience__appris {
+  margin-top: 0.5rem;
+  padding-left: 1.125rem;
+  line-height: 1.5;
+}
+
+.experience__appris li + li {
+  margin-top: 0.9em;
+}
+
+.experience__appris li::marker {
+  color: var(--ligne);
+}
+
+.experience__carte {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.75rem;
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.experience__carte:hover {
+  color: var(--ink);
+}
+
+.experience__liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.experience__corps {
+  max-width: 70ch;
+  min-width: 0;
+}
+
+.experience__diaporama {
+  min-width: 0;
+  margin-top: 1.5rem;
+}
+
+.experience__capture {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ratio, auto);
+  max-height: 70vh;
+  object-fit: contain;
+  object-position: center;
+}
+
+.experience__visuels .experience__capture {
+  /* Cadre de hauteur fixe : le survol d'une puce change l'image sans faire sauter la page. */
+  aspect-ratio: 4 / 3;
+  max-height: none;
+}
+
+.experience__visuels {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.experience__visuels .experience__legende {
+  min-height: 3em;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--muted);
+  text-align: center;
+  align-items: center;
+}
+
+.experience__periodes {
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.experience__legende {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+  font-weight: 600;
+}
+
+.experience__legende a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--f-mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+@media (min-width: 60rem) {
+  .experience--diaporama {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .experience__diaporama {
+    margin-top: 0;
+  }
+
+  .experience__visuels {
+    align-self: stretch;
+  }
+}
+
+.experience__puce {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.experience__puce:hover,
+.experience__puce[aria-pressed='true'] {
+  text-decoration: underline;
+  text-decoration-color: var(--ligne);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.experience__puce:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}

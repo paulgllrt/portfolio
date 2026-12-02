@@ -1,0 +1,33 @@
+.carte-video {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 0;
+  min-width: 0;
+}
+
+.carte-video__media {
+  width: 100%;
+  min-height: 0;
+  max-height: calc(100vh - 12rem);
+  object-fit: contain;
+  background: var(--paper);
+}
+
+.carte-video__bouton {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 760px) {
+  .lightbox--cote .carte-video__media {
+    height: 100%;
+    max-height: calc(100vh - 12rem);
+  }
+}

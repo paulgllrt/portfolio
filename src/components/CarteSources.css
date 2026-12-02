@@ -1,0 +1,66 @@
+.carte-sources {
+  max-width: 70ch;
+  margin-top: 0.75rem;
+}
+
+.carte-sources__liste {
+  margin: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.carte-sources__liste > div {
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.carte-sources__liste dt {
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.carte-sources__liste dd {
+  margin: 0.125rem 0 0;
+  color: var(--ink);
+}
+
+.carte-sources__linkedin {
+  margin-top: 0.75rem;
+}
+
+.carte-sources__vues {
+  display: grid;
+  margin: 0;
+}
+
+.carte-sources__reseau {
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.carte-sources__chiffre {
+  font-family: var(--f-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.carte-sources__lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.carte-sources__lien:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}

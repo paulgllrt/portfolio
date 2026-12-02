@@ -1,0 +1,40 @@
+:root {
+  --paper: #fcfcfd;
+  --sheet: #f3f5f7;
+  --ink: #171a1d;
+  --muted: #596169;
+  --rule: #dde1e6;
+  --line: #6b6f72; /* ligne principale du réseau */
+  --c-parcours: #e0362c; /* rouge : parcours / formation */
+  --c-realisations: #3a6fc4; /* bleu */
+  --c-savoirs: #2fa84f; /* vert */
+  --c-cartes: #f2b705; /* jaune */
+  --hydro: #2b6cb0;
+  --contour: #a8683f;
+  --f-display: 'Archivo', 'Arial Narrow', system-ui, sans-serif;
+  --f-body: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+
+  /* Dérivés */
+  --c-cv: var(--line); /* gris */
+  --station: #ffffff; /* intérieur des pastilles de station */
+  /* Couleurs de ligne utilisées pour du texte : contraste ≥ 4,5:1 sur --paper et --sheet. */
+  --c-parcours-texte: #cc342b;
+  --c-realisations-texte: #396dbf;
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --max-width: 75rem;
+  --header-height: 4.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121815;
+    --sheet: #19201c;
+    --ink: #e5eae3;
+    --muted: #9aa69f;
+    --rule: #2c3530;
+    --line: #8a9094;
+    --c-parcours-texte: #e55850;
+    --c-realisations-texte: #5d89cf;
+  }
+}

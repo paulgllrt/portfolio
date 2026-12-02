@@ -1,0 +1,97 @@
+.carrousel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 0;
+  min-width: 0;
+}
+
+.carrousel__barre {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.carrousel__barre button {
+  min-height: 44px;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.875rem;
+}
+
+.carrousel__barre button:disabled {
+  border-color: var(--rule);
+  color: var(--muted);
+  cursor: default;
+}
+
+.carrousel__repere {
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.carrousel__points {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carrousel__points button {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.carrousel__points button::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+}
+
+.carrousel__points button[aria-current='true']::before {
+  background: var(--ink);
+}
+
+.carrousel__barre--compact {
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 0.25rem 0.5rem;
+}
+
+.carrousel__barre--compact .carrousel__fleche {
+  min-width: 44px;
+  padding: 0;
+  font-size: 1rem;
+}
+
+.carrousel__barre--compact .carrousel__points {
+  flex-wrap: nowrap;
+}
+
+.carrousel__barre--compact .carrousel__points button {
+  width: 28px;
+}
+
+/* Cibles tactiles de 44 px sur mobile. */
+@media (max-width: 48rem) {
+  .carrousel__barre--compact .carrousel__points button {
+    width: 44px;
+  }
+}

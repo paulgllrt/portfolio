@@ -1,0 +1,120 @@
+.realisations-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1px solid var(--ink);
+}
+
+.realisations-table th {
+  padding: 0.5rem 1rem 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.realisations-table tbody tr {
+  position: relative;
+  border-bottom: 1px solid var(--rule);
+}
+
+.realisations-table tbody tr:hover {
+  background: var(--sheet);
+}
+
+.realisations-table td {
+  padding: 1rem 1rem 1rem 0;
+  vertical-align: top;
+}
+
+.realisations-table__annee,
+.realisations-table__ou,
+.realisations-table__outils {
+  font-family: var(--f-mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.realisations-table__annee {
+  width: 6rem;
+  white-space: nowrap;
+}
+
+.realisations-table__ou {
+  width: 14rem;
+}
+
+.realisations-table__outils {
+  width: 14rem;
+  color: var(--ink);
+}
+
+.realisations-table__lien {
+  font-family: var(--f-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration-color: var(--rule);
+}
+
+/* Toute la ligne mène à la fiche. */
+.realisations-table__lien::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.realisations-table tbody tr:hover .realisations-table__lien {
+  text-decoration-color: var(--c-realisations);
+  text-decoration-thickness: 2px;
+}
+
+.realisations-table__resume {
+  margin-top: 0.25rem;
+  margin-bottom: 0.5rem;
+  max-width: 40rem;
+  color: var(--muted);
+}
+
+.realisations-table__resume:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 44rem) {
+  .realisations-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .realisations-table,
+  .realisations-table tbody,
+  .realisations-table tr,
+  .realisations-table td {
+    display: block;
+    width: auto;
+  }
+
+  .realisations-table tbody tr {
+    padding: 1rem 0;
+  }
+
+  .realisations-table td {
+    padding: 0;
+  }
+
+  .realisations-table__projet {
+    margin-block: 0.25rem 0.5rem;
+  }
+
+  .realisations-table__ou::before,
+  .realisations-table__outils::before {
+    content: attr(data-label) ' · ';
+    color: var(--muted);
+  }
+}

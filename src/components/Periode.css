@@ -1,0 +1,12 @@
+.periode {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.periode__statut {
+  color: var(--ink);
+}

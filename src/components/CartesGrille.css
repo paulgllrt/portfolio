@@ -1,0 +1,50 @@
+.cartes-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: 2rem 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.cartes-grille__figure {
+  margin: 0;
+}
+
+.cartes-grille__bouton {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  cursor: zoom-in;
+}
+
+.cartes-grille__bouton:hover {
+  border-color: var(--ink);
+}
+
+.cartes-grille__bouton img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.cartes-grille__legende {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 0.75rem;
+  margin-top: 0.5rem;
+  font-family: var(--f-mono);
+  font-size: 0.8125rem;
+}
+
+.cartes-grille__lieu {
+  color: var(--muted);
+}
+
+.cartes-grille__images {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 0.75rem;
+}

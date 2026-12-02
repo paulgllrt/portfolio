@@ -1,0 +1,13 @@
+.structure-logo {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.structure-logo--cadre {
+  width: 100%;
+  height: 100%;
+  object-position: center;
+}

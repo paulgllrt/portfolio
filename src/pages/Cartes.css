@@ -1,0 +1,14 @@
+.cartes__intro {
+  max-width: 44rem;
+  margin-top: 1.25rem;
+  font-size: 1.125rem;
+}
+
+.cartes__controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 2rem;
+}

@@ -1,0 +1,46 @@
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery__figure {
+  margin: 0;
+}
+
+.gallery__bouton {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  cursor: zoom-in;
+}
+
+.gallery__bouton:hover {
+  border-color: var(--ink);
+}
+
+.gallery__bouton img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.gallery__legende {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.gallery__numero {
+  font-family: var(--f-mono);
+  font-size: 0.8125rem;
+  color: var(--ink);
+}
+
+.gallery__legende-grande {
+  color: var(--muted);
+}

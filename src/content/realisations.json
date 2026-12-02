@@ -1,0 +1,238 @@
+[
+  {
+    "slug": "fonds-de-carte-tgv-inoui",
+    "titre": "Fonds de carte vectoriels souverains pour 300 TGV InOui",
+    "resume": "Des fonds de carte vectoriels conçus avec les Product Designers, construits sur OpenStreetMap et en production sur 300 TGV InOui.",
+    "annee": "2025",
+    "structure": "SNCF Connect & Tech",
+    "technos": ["MapLibre", "Protomaps", "PMTiles", "OpenStreetMap", "Style-as-Code"],
+    "fiche": {
+      "donnees": "OpenStreetMap, schémas Shortbread, Protomaps et OpenMapTiles",
+      "avec": "Les Product Designers de SNCF Connect & Tech",
+      "enProduction": "300 rames TGV InOui"
+    },
+    "captures": [
+      {
+        "src": "realisations/fonds-de-carte-tgv-inoui-1.webp",
+        "legende": "Écran « Mon voyage » à bord : le fond de carte vectoriel sombre, avec le trajet du train."
+      }
+    ],
+    "sections": {
+      "contexte": "SNCF Connect & Tech a besoin de fonds de carte qu'elle maîtrise de bout en bout : sans dépendre d'un fournisseur propriétaire, déclinables pour plusieurs produits et lisibles dans un contexte ferroviaire.",
+      "donnees": "Données OpenStreetMap découpées en tuiles vectorielles. Les styles sont adaptés selon le schéma de tuiles utilisé : Shortbread, Protomaps ou OpenMapTiles.",
+      "methode": "Les styles MapLibre sont écrits en code (Style-as-Code) : versionnés avec Git, découpés en modules et compilés depuis des modèles. Une même base produit plusieurs déclinaisons (clair, sombre, accessibilité daltonienne, marque blanche).\n\nLe travail se fait avec les Product Designers : je traduis leurs intentions visuelles en règles cartographiques robustes, de la hiérarchie des couches aux priorités d'affichage selon le zoom.",
+      "resultat": "Des fonds de carte en production sur 300 TGV InOui."
+    }
+  },
+  {
+    "slug": "styles-vectoriels-sur-mesure",
+    "titre": "Styles vectoriels sur mesure : licorne et skeleton",
+    "resume": "Des styles de carte vectoriels écrits en code sur OpenStreetMap, du plus ludique (la licorne) au plus épuré (skeleton), pour montrer ce qu'une même donnée peut devenir.",
+    "annee": "2025",
+    "structure": "SNCF Connect & Tech",
+    "technos": ["MapLibre", "OpenStreetMap", "Style-as-Code", "PMTiles"],
+    "aLaUne": true,
+    "captures": [
+      {
+        "src": "realisations/styles-vectoriels-sur-mesure-1.webp",
+        "legende": "Style licorne : la France, en clair et en couleurs."
+      },
+      {
+        "src": "realisations/styles-vectoriels-sur-mesure-2.webp",
+        "legende": "Style licorne : une gare en 3D, et sa licorne."
+      },
+      {
+        "src": "realisations/styles-vectoriels-sur-mesure-3.webp",
+        "legende": "Style licorne : Nantes en relief."
+      },
+      {
+        "src": "realisations/styles-vectoriels-sur-mesure-4.webp",
+        "legende": "Style skeleton : le réseau ferré européen, sans fioritures."
+      },
+      {
+        "src": "realisations/styles-vectoriels-sur-mesure-5.webp",
+        "legende": "Style skeleton : la Bretagne, ses lignes et ses gares."
+      },
+      {
+        "src": "realisations/styles-vectoriels-sur-mesure-6.webp",
+        "legende": "Style skeleton : affiche « Europe's Railways »."
+      }
+    ],
+    "sections": {
+      "contexte": "Un fond de carte n'a pas un seul visage. Pour explorer ce qu'on peut faire d'une même donnée OpenStreetMap, j'ai écrit plusieurs styles très différents, pour des usages et des publics variés.",
+      "donnees": "OpenStreetMap, servi en tuiles vectorielles (PMTiles).",
+      "methode": "Chaque style est écrit en code avec MapLibre (Style-as-Code) : couches, couleurs, priorités d'affichage selon le zoom. Le style licorne joue sur les couleurs et les volumes ; le style skeleton ne garde que l'essentiel du réseau ferré.",
+      "resultat": "Une famille de styles réutilisables, des plus expressifs aux plus sobres."
+    }
+  },
+  {
+    "slug": "base-unifiee-gares",
+    "titre": "Base unifiée de 2 800 gares",
+    "resume": "Une seule base de référence pour 2 800 gares, avec un contrôle qualité automatisé.",
+    "annee": "2025",
+    "structure": "SNCF Connect & Tech",
+    "technos": ["Python", "R"],
+    "captures": [
+      {
+        "src": "realisations/base-unifiee-gares-1.svg",
+        "legende": "[À compléter] : légende de la capture"
+      },
+      {
+        "src": "realisations/base-unifiee-gares-2.svg",
+        "legende": "[À compléter] : légende de la capture"
+      }
+    ],
+    "sections": {
+      "contexte": "Les gares du groupe SNCF sont décrites par plusieurs référentiels cloisonnés entre filiales et services, chacun avec ses identifiants et ses écarts. Sans base fiable et commune, impossible de bâtir un fond de carte souverain.",
+      "donnees": "Quatre sources croisées : l'open data SNCF (fiable sur les codes UIC), une base agrégée à la main et maintenue depuis plus de dix ans, la base Trainline (couverture européenne, précision de position variable) et une extraction interne, retenue comme socle parce qu'elle associe les codes UIC et RESARAIL. Trois identifiants à rapprocher : UIC (7 chiffres, avec un chiffre de contrôle), RESARAIL et TT00020.",
+      "methode": "Des scripts R nettoient et standardisent les codes (harmonisation des codes UIC à sept chiffres), vérifient qu'un même identifiant désigne la même gare dans toutes les bases et qualifient les écarts, notamment en comparant les noms (distance de Levenshtein). Une analyse visuelle dans un SIG tranche les cas ambigus.\n\nLe résultat est un fichier plat, la « base enrichie » : codes UIC et RESARAIL corrects, positions vérifiées, identifiants techniques.",
+      "resultat": "Une base unifiée de 2 800 gares françaises, devenue la référence interne et le point de départ de l'intégration dans OpenStreetMap. Elle a aussi permis de repérer des doublons et des gares manquantes."
+    }
+  },
+  {
+    "slug": "objets-integres-osm",
+    "titre": "2 700 objets intégrés dans OSM",
+    "resume": "L'intégration de plus de 2 700 gares dans OpenStreetMap, concertée avec la communauté OSM France.",
+    "annee": "2025",
+    "structure": "SNCF Connect & Tech",
+    "technos": ["OpenStreetMap", "Python"],
+    "captures": [
+      {
+        "src": "realisations/objets-integres-osm-1.webp",
+        "legende": "Les 2 798 gares traitées par l'import et les balises ajoutées ou modifiées dans OpenStreetMap : railway:ref, official_name et ref:FR:sncf:resarail."
+      }
+    ],
+    "sections": {
+      "contexte": "Une base de gares fiable est plus utile partagée : l'intégrer dans OpenStreetMap la rend disponible pour le fond de carte comme pour toute la communauté, à condition de respecter les règles strictes des imports OSM.",
+      "donnees": "2 798 gares issues de la base enrichie, appariées aux objets railway=station déjà présents dans OSM. Trois balises ajoutées : railway:ref (code interne), official_name (nom officiel) et ref:FR:sncf:resarail (identifiant RESARAIL).",
+      "methode": "Préparation des données en Python, génération d'un fichier .osm, contrôle dans JOSM, puis envoi par l'API d'OSM. Le projet a d'abord été présenté sur le forum des imports d'OSM France : la communauté a fait abandonner une balise uic8 redondante avec uic_ref, et le nom officiel est placé dans official_name plutôt que de remplacer name, qui perdait des traits d'union et des compléments de nom visibles sur le terrain.",
+      "resultat": "Plus de 2 700 objets enrichis : railway:ref ajouté à 2 608 objets, official_name à 2 357 et ref:FR:sncf:resarail à 2 798, avec création d'objets dans les zones mal couvertes. Une chaîne automatisée et reproductible, dont les limites (objets déjà très modifiés par la communauté, vérifications manuelles) sont documentées."
+    }
+  },
+  {
+    "slug": "style-as-code",
+    "titre": "Style-as-Code et Protomaps Style Viewer",
+    "resume": "Une méthode pour écrire les styles de carte en code, et l'outil interne qui permet de les prévisualiser, comparer, inspecter et livrer.",
+    "annee": "2025",
+    "structure": "State of the Map",
+    "technos": ["MapLibre", "React", "PMTiles", "Protomaps", "Style-as-Code"],
+    "presenteeA": {
+      "evenement": "State of the Map 2026, conférence mondiale d'OpenStreetMap",
+      "date": "28 août 2026",
+      "video": "https://peertube.openstreetmap.fr/videos/watch/27afac93-466f-45b2-b24c-937e82caff47"
+    },
+    "captures": [
+      {
+        "src": "realisations/style-as-code-1.webp",
+        "legende": "Mon outil de prévisualisation : quatre styles (sombre, clair, Ouigo, squelette) côte à côte sur la même zone, avec des cartes synchronisées."
+      },
+      {
+        "src": "realisations/style-as-code-2.webp",
+        "legende": "Un style se construit couche par couche : occupation du sol, eau, routes, à trois niveaux de zoom."
+      },
+      {
+        "src": "realisations/style-as-code-3.webp",
+        "legende": "Les styles obtenus, du clair au sombre et de l'Europe à l'intérieur d'une gare en 3D."
+      },
+      {
+        "src": "realisations/style-as-code-4.webp",
+        "legende": "Sur le stand SNCF Connect & Tech à VivaTech : présentation du produit de fonds de carte."
+      },
+      {
+        "src": "realisations/style-as-code-5.webp",
+        "legende": "Présentation de la démarche à State of the Map 2026."
+      }
+    ],
+    "sections": {
+      "contexte": "Gérer des styles de carte volumineux, pour plusieurs clients et plusieurs environnements, devient vite ingérable dans un éditeur visuel. Il fallait une méthode reproductible et un outil pour la rendre utilisable par toute l'équipe.",
+      "donnees": "Styles MapLibre compilés depuis des modèles, tuiles PMTiles en local ou servies par les environnements de recette, usine et production.",
+      "methode": "J'ai développé un outil interne en React, Vite, MapLibre GL JS et PMTiles. Il permet de passer d'un style ou d'un environnement à l'autre, et de comparer 2 ou 4 styles côte à côte avec des cartes synchronisées.\n\nUn mode inspection affiche les données brutes de chaque couche et les propriétés OSM d'un objet au clic. La légende est générée à partir des expressions du style. L'export produit un ZIP prêt à livrer (styles, sprites, polices) pour un client et un environnement. Des captures automatisées (Puppeteer) produisent des planches de contrôle sur des séquences de lieux.",
+      "resultat": "Une chaîne complète, de la donnée au style livré, présentée au State of the Map comme une méthode reproductible et industrialisable. L'outil reste interne : les détails sont limités."
+    },
+    "confidentiel": true
+  },
+  {
+    "slug": "routing-multimodal-indoor",
+    "titre": "Cartographie indoor des gares",
+    "resume": "Une carte des intérieurs de gare multi-niveaux construite depuis OpenStreetMap : schéma de données Planetiler et style indoor, preuve de concept en production.",
+    "annee": "2025",
+    "structure": "SNCF Connect & Tech",
+    "technos": ["Planetiler", "PMTiles", "MapLibre", "React", "OpenStreetMap"],
+    "captures": [
+      {
+        "src": "realisations/routing-multimodal-indoor-1.webp",
+        "legende": "Gare vue en 3D : les niveaux, les quais et les passages."
+      },
+      {
+        "src": "realisations/routing-multimodal-indoor-2.webp",
+        "legende": "Style clair : la gare, ses quais et le contour de l'emprise."
+      },
+      {
+        "src": "realisations/routing-multimodal-indoor-3.webp",
+        "legende": "Style sombre : les espaces intérieurs colorés par usage."
+      },
+      {
+        "src": "realisations/routing-multimodal-indoor-4.webp",
+        "legende": "Zoom sur le hall et les passages entre les quais."
+      }
+    ],
+    "sections": {
+      "contexte": "Afficher lisiblement l'intérieur d'une gare sur plusieurs étages est un sujet à forte incertitude : les données existent dans OpenStreetMap, mais aucun fond de carte prêt à l'emploi ne les rend lisibles.",
+      "donnees": "OpenStreetMap (modèle Simple Indoor Tagging : pièces, couloirs, murs, niveaux, escaliers, ascenseurs, portiques, valideurs), compilé en PMTiles avec deux schémas Planetiler : micro-POI extérieurs et intérieur complet.",
+      "methode": "Une application React + MapLibre GL JS v5 lit les PMTiles. Le filtre de niveaux détecte les étages présents dans la vue et les affiche dans un sélecteur façon ascenseur, en filtrant côté client sans reconstruire le style. Plusieurs styles (complet, clarté, sombre) et un popup d'inspection des propriétés OSM.",
+      "resultat": "Une carte des intérieurs de gare multi-niveaux, preuve de concept en production."
+    }
+  },
+  {
+    "slug": "referentiel-cyclable",
+    "titre": "Référentiel cyclable",
+    "resume": "Numérisation de données d'aménagements cyclables dans OpenStreetMap, au standard BNAC, avec vérification sur vues immersives.",
+    "annee": "2024",
+    "structure": "Geovelo",
+    "technos": ["JOSM", "QGIS", "OpenStreetMap"],
+    "captures": [
+      {
+        "src": "realisations/referentiel-cyclable-1.webp",
+        "legende": "Numérisation sous JOSM d'un secteur de Paris : un style de coloriage dédié met en évidence les aménagements cyclables (en rose)."
+      }
+    ],
+    "sections": {
+      "contexte": "Geovelo calcule ses itinéraires vélo sur OpenStreetMap : la qualité des aménagements cyclables dans OSM fait directement la qualité de l'application. Pour ses clients (collectivités de la commune à la région), l'équipe Geodata numérise leurs données d'aménagements et de stationnements vélo dans OSM.",
+      "donnees": "Données transmises par les collectivités (shapefiles de points et de lignes, parfois plans de récolement ou cartes annotées), croisées avec une seconde source : les vues immersives Panoramax et Mapillary. Les données sont structurées selon le schéma national BNAC (Base Nationale des Aménagements Cyclables).",
+      "methode": "Chaque territoire démarre par un projet QGIS partagé par l'équipe. La numérisation se fait sous JOSM, avec des styles de coloriage dédiés au vélo et des raccourcis clavier pour aller plus vite. Chaque aménagement doit être confirmé par deux sources concordantes ; sinon il est marqué « en doute » avec un commentaire de suivi pour le client.\n\nUne grande part du travail a été d'uniformiser les tags OSM : de nombreux aménagements étaient déjà numérisés, mais pas au format attendu. J'ai travaillé sur des territoires allant de simples communes à la région Île-de-France pour les Jeux Olympiques de Paris 2024.",
+      "resultat": "Des aménagements intégrés et normalisés dans OSM pour les collectivités clientes."
+    },
+    "lng": 0.6848,
+    "lat": 47.3941
+  },
+  {
+    "slug": "reporting-client-automatise",
+    "titre": "Rapport d'intégration client automatisé",
+    "resume": "Des graphiques générés automatiquement en Python et intégrés à l'atlas QGIS envoyé aux collectivités après chaque numérisation.",
+    "annee": "2024",
+    "structure": "Geovelo",
+    "technos": ["Python", "QGIS", "PostgreSQL"],
+    "captures": [
+      {
+        "src": "realisations/reporting-client-automatise-1.webp",
+        "legende": "Une page du rapport d'intégration envoyé à une collectivité : tableau d'état d'intégration, graphique en anneau généré par script et carte des aménagements."
+      },
+      {
+        "src": "realisations/reporting-client-automatise-2.webp",
+        "legende": "La page « origine des données » : où se trouvent les aménagements et les parkings vélo que la collectivité nous a transmis."
+      },
+      {
+        "src": "realisations/reporting-client-automatise-3.webp",
+        "legende": "Le graphique en anneau produit par le script Python : part des aménagements déjà intégrés, intégrés, à améliorer ou en doute."
+      }
+    ],
+    "sections": {
+      "contexte": "Après chaque numérisation, Geovelo envoie à la collectivité un rapport d'intégration, produit avec l'outil Atlas de QGIS. Lors d'une réunion client, deux problèmes sont apparus : le rapport est lu en diagonale, et les tableaux d'évolution des aménagements sont mal compris. Ma mission : le rendre plus clair.",
+      "donnees": "L'état d'intégration de chaque commune (déjà intégré, données intégrées, mis en doute), lu dans une base PostgreSQL ou dans un fichier CSV, au format BNAC.",
+      "methode": "Après avoir écarté DataPlotly (peu personnalisable, difficile à automatiser), le HTML de QGIS et R (code que personne d'autre dans l'équipe ne pouvait maintenir), j'ai retenu Python : un script Matplotlib et Seaborn qui génère un graphique en anneau par commune et un graphique global, directement depuis PostgreSQL ou un CSV.\n\nLes images sont ensuite insérées dans l'atlas par une balise HTML dynamique, qui associe chaque graphique à la bonne commune sans intervention manuelle. J'ai aussi ajouté une page « origine des données », construite avec les thèmes et styles QGIS et une légende BNAC préenregistrée, puis écrit le protocole d'utilisation pour l'équipe.",
+      "resultat": "Un rapport plus lisible en un coup d'œil et un processus reproductible pour toute l'équipe. Certaines pistes ont échoué, comme un graphique radar avant/après, car l'évolution des données était trop faible pour être lisible."
+    },
+    "lng": 0.6848,
+    "lat": 47.3941
+  }
+]

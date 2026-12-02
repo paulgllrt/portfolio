@@ -1,0 +1,24 @@
+.projet-map {
+  margin: 0;
+}
+
+.projet-map__canvas {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.projet-map__legende {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--rule);
+  border-top: 0;
+  background: var(--sheet);
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}

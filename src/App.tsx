@@ -1,0 +1,41 @@
+import { lazy, type ComponentType } from 'react';
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { realisationsPubliees } from './content';
+import { Layout } from './components/Layout';
+import { NotFound } from './pages/NotFound';
+import { Parcours } from './pages/Parcours';
+
+// L'accueil est chargé d'emblée ; les autres pages à la demande.
+const page = <K extends string>(charger: () => Promise<Record<K, ComponentType>>, nom: K) =>
+  lazy(() => charger().then((module) => ({ default: module[nom] })));
+
+const Realisations = page(() => import('./pages/Realisations'), 'Realisations');
+const Realisation = page(() => import('./pages/Realisation'), 'Realisation');
+const Cartes = page(() => import('./pages/Cartes'), 'Cartes');
+const Contact = page(() => import('./pages/Contact'), 'Contact');
+
+export function App() {
+  return (
+    <HashRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Parcours />} />
+          <Route
+            path="realisations"
+            element={realisationsPubliees ? <Realisations /> : <Navigate to="/" replace />}
+          />
+          <Route
+            path="realisations/:slug"
+            element={realisationsPubliees ? <Realisation /> : <Navigate to="/" replace />}
+          />
+          <Route path="cartes" element={<Cartes />} />
+          <Route path="cartes/:id" element={<Cartes />} />
+          <Route path="savoirs" element={<Navigate to="/" replace />} />
+          <Route path="cv" element={<Navigate to="/" replace />} />
+          <Route path="contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </HashRouter>
+  );
+}

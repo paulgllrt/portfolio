@@ -1,0 +1,52 @@
+{
+  "nom": "Paul Goullencourt",
+  "titre": "Géomaticien · données spatiales, automatisation & cartographie",
+  "signature": "Géomaticien · Nantes",
+  "accroche": "Je construis des cartes, des données et des outils géographiques utiles, pour les mobilités et la transition écologique.",
+  "realisationsPubliees": false,
+  "email": "paul.goullencourt@yahoo.fr",
+  "liens": {
+    "github": "https://github.com/paulgllrt",
+    "linkedin": "https://www.linkedin.com/in/paul-goullencourt",
+    "osm": ""
+  },
+  "intros": {
+    "realisations": "Une sélection de projets, de la donnée brute au service en production. Les cartes du 30 Day Map Challenge sont rassemblées dans la rubrique [Cartes](/cartes).",
+    "contact": "Pour une offre de poste, un projet ou une question de cartographie, écrivez-moi.",
+    "cartes": "30 jours, 30 thèmes, une carte par jour : plus de 1,9 million de vues sur LinkedIn."
+  },
+  "intro": "Géomaticien · Ingénieur carto web · Nantes",
+  "recherche": "À l'écoute d'opportunités (CDI, CDD…) en géomatique, à Nantes.",
+  "cvLegende": "CV · recherche un CDI à Nantes",
+  "chiffres": [
+    {
+      "valeur": "300",
+      "libelle": "TGV InOui avec mes fonds de carte"
+    },
+    {
+      "valeur": "2 800",
+      "libelle": "gares dans la base unifiée"
+    },
+    {
+      "valeur": "plus de 2 700",
+      "libelle": "objets intégrés dans OpenStreetMap, à l'échelle européenne"
+    },
+    {
+      "valeur": "1,9 million",
+      "libelle": "de vues LinkedIn sur le 30 Day Map Challenge"
+    }
+  ],
+  "apropos": "Géomaticien pour la transition écologique : de la donnée OpenStreetMap au fond de carte vectoriel en production.",
+  "interventions": [
+    {
+      "titre": "Style-as-Code : sortir du prêt-à-porter pour libérer toute la richesse des données OSM",
+      "evenement": "State of the Map 2026",
+      "date": "28 août 2026",
+      "lien": "https://peertube.openstreetmap.fr/videos/watch/27afac93-466f-45b2-b24c-937e82caff47",
+      "programme": "https://2026.stateofthemap.org/sessions/PKETRT/"
+    }
+  ],
+  "apropos_long": "Géomaticien engagé pour la transition écologique, spécialisé dans la cartographie des mobilités douces et alternatives. Je milite pour des outils libres et souverains, de la donnée OpenStreetMap brute jusqu'au rendu vectoriel en production.",
+  "accroche_precedente": "Je conçois des fonds de carte vectoriels, de la donnée OSM jusqu'à la production.",
+  "statutCourt": "Ouvert aux opportunités (CDI, CDD…)"
+}

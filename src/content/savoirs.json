@@ -1,0 +1,205 @@
+[
+  {
+    "id": "qgis",
+    "bloc": "SIG & conception cartographique",
+    "nom": "QGIS",
+    "stationId": "tours-geovelo",
+    "techno": "QGIS",
+    "logo": "logos/outils/qgis.webp"
+  },
+  {
+    "id": "arcgis",
+    "bloc": "SIG & conception cartographique",
+    "nom": "ArcGIS",
+    "stationId": "saint-etienne-m1",
+    "logo": "logos/outils/arcgis.webp"
+  },
+  {
+    "id": "maplibre-gl-js",
+    "bloc": "SIG & conception cartographique",
+    "nom": "MapLibre GL JS",
+    "stationId": "nantes-sncf",
+    "techno": "MapLibre",
+    "logo": "logos/outils/maplibre-gl-js.webp"
+  },
+  {
+    "id": "leaflet",
+    "bloc": "SIG & conception cartographique",
+    "nom": "Leaflet",
+    "stationId": "saint-etienne-m1",
+    "logo": "logos/outils/leaflet.webp"
+  },
+  {
+    "id": "geoserver",
+    "bloc": "SIG & conception cartographique",
+    "nom": "GeoServer",
+    "stationId": "saint-etienne-m1",
+    "logo": "logos/outils/geoserver.webp"
+  },
+  {
+    "id": "adobe-illustrator",
+    "bloc": "SIG & conception cartographique",
+    "nom": "Adobe Illustrator",
+    "stationId": "nantes-licence",
+    "logo": "logos/outils/adobe-illustrator.svg"
+  },
+  {
+    "id": "releves-gnss-rtk-centipede",
+    "bloc": "SIG & conception cartographique",
+    "nom": "Relevés GNSS / RTK (Centipede)",
+    "stationId": "saint-etienne-m1"
+  },
+  {
+    "id": "photogrammetrie",
+    "bloc": "SIG & conception cartographique",
+    "nom": "Photogrammétrie",
+    "stationId": "saint-etienne-m1"
+  },
+  {
+    "id": "accessibilite-des-cartes",
+    "bloc": "SIG & conception cartographique",
+    "nom": "Accessibilité des cartes",
+    "stationId": "nantes-sncf"
+  },
+  {
+    "id": "postgresql-postgis",
+    "bloc": "Bases de données & data engineering",
+    "nom": "PostgreSQL / PostGIS",
+    "stationId": "lyon-m2",
+    "logo": "logos/outils/postgresql-postgis.webp"
+  },
+  {
+    "id": "fme",
+    "bloc": "Bases de données & data engineering",
+    "nom": "FME",
+    "stationId": "saint-etienne-m1",
+    "logo": "logos/outils/fme.webp"
+  },
+  {
+    "id": "gdal-ogr",
+    "bloc": "Bases de données & data engineering",
+    "nom": "GDAL/OGR",
+    "stationId": "lyon-m2",
+    "logo": "logos/outils/gdal-ogr.webp"
+  },
+  {
+    "id": "openstreetmap",
+    "bloc": "Bases de données & data engineering",
+    "nom": "OpenStreetMap",
+    "stationId": "tours-geovelo",
+    "techno": "OpenStreetMap",
+    "logo": "logos/outils/openstreetmap.webp"
+  },
+  {
+    "id": "planetiler",
+    "bloc": "Bases de données & data engineering",
+    "nom": "Planetiler",
+    "stationId": "nantes-sncf",
+    "techno": "Planetiler",
+    "logo": "logos/outils/planetiler.webp"
+  },
+  {
+    "id": "pmtiles-geojson",
+    "bloc": "Bases de données & data engineering",
+    "nom": "PMTiles / GeoJSON",
+    "stationId": "nantes-sncf",
+    "techno": "PMTiles"
+  },
+  {
+    "id": "flux-ogc-wms-wfs",
+    "bloc": "Bases de données & data engineering",
+    "nom": "Flux OGC (WMS/WFS)",
+    "stationId": "saint-etienne-m1"
+  },
+  {
+    "id": "python-geopandas",
+    "bloc": "Développement & scripting",
+    "nom": "Python",
+    "stationId": "lyon-m2",
+    "techno": "Python",
+    "logo": "logos/outils/python-geopandas.svg"
+  },
+  {
+    "id": "r-sf",
+    "bloc": "Développement & scripting",
+    "nom": "R",
+    "stationId": "nantes-sncf",
+    "techno": "R",
+    "logo": "logos/outils/r-sf.svg"
+  },
+  {
+    "id": "sql-pl-pgsql",
+    "bloc": "Développement & scripting",
+    "nom": "SQL / PL/pgSQL",
+    "stationId": "lyon-m2"
+  },
+  {
+    "id": "javascript-react",
+    "bloc": "Développement & scripting",
+    "nom": "JavaScript",
+    "stationId": "nantes-sncf",
+    "logo": "logos/outils/javascript-react.svg"
+  },
+  {
+    "id": "react",
+    "bloc": "Développement & scripting",
+    "nom": "React",
+    "stationId": "nantes-sncf",
+    "techno": "React",
+    "logo": "logos/outils/react.webp"
+  },
+  {
+    "id": "html-css",
+    "bloc": "Développement & scripting",
+    "nom": "HTML/CSS",
+    "stationId": "nantes-sncf",
+    "logo": "logos/outils/html-css.svg"
+  },
+  {
+    "id": "bash",
+    "bloc": "Développement & scripting",
+    "nom": "Bash",
+    "stationId": "nantes-sncf",
+    "logo": "logos/outils/bash.svg"
+  },
+  {
+    "id": "gestion-de-projet-sig",
+    "bloc": "Outils & infrastructure",
+    "nom": "Gestion de projet SIG",
+    "stationId": "lyon-m2"
+  },
+  {
+    "id": "methodes-agiles",
+    "bloc": "Outils & infrastructure",
+    "nom": "Méthodes agiles",
+    "stationId": "nantes-sncf"
+  },
+  {
+    "id": "git-gitlab-ci",
+    "bloc": "Outils & infrastructure",
+    "nom": "Git / GitLab CI",
+    "stationId": "nantes-sncf",
+    "logo": "logos/outils/git-gitlab-ci.webp"
+  },
+  {
+    "id": "docker",
+    "bloc": "Outils & infrastructure",
+    "nom": "Docker",
+    "stationId": "nantes-sncf",
+    "logo": "logos/outils/docker.webp"
+  },
+  {
+    "id": "linux-cli",
+    "bloc": "Outils & infrastructure",
+    "nom": "Linux / CLI",
+    "stationId": "nantes-sncf",
+    "logo": "logos/outils/linux-cli.webp"
+  },
+  {
+    "id": "motis-routing",
+    "bloc": "Outils & infrastructure",
+    "nom": "MOTIS (notions)",
+    "stationId": "nantes-sncf",
+    "logo": "logos/outils/motis-routing.svg"
+  }
+]

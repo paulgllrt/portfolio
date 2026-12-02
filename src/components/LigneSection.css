@@ -1,0 +1,143 @@
+.ligne-section {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 6px solid var(--ligne);
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.ligne-section__entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.ligne-section__titre {
+  font-family: var(--f-display);
+  font-size: 1.625rem;
+  font-weight: 700;
+}
+
+.ligne-section__titre:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.ligne-section__fermer {
+  min-height: 44px;
+  padding: 0.25rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: transparent;
+  font-family: var(--f-mono);
+  font-size: 0.8125rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.ligne-section__fermer:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.ligne-liste {
+  max-width: 70ch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+
+.ligne-liste__item {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  align-items: start;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ligne-liste__titre {
+  font-family: var(--f-display);
+  font-weight: 600;
+}
+
+.ligne-liste__detail {
+  color: var(--muted);
+}
+
+.ligne-liste__periode {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: var(--f-mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+  text-align: right;
+}
+
+.ligne-liste.a-logos .ligne-liste__item {
+  grid-template-columns: 160px minmax(0, 28fr) minmax(0, 40fr) minmax(0, 22fr);
+}
+
+.ligne-liste.a-logos {
+  max-width: 60rem;
+}
+
+/* Sans période, la colonne d'intitulés prend la place de la colonne des dates. */
+.ligne-liste.sans-periode {
+  max-width: 60rem;
+}
+
+.ligne-liste.sans-periode .ligne-liste__item {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+
+/* Cadre identique pour tous les logos, centré sur la hauteur de la ligne. */
+.ligne-liste__logo {
+  display: block;
+  align-self: center;
+  width: 160px;
+  height: 72px;
+}
+
+.ligne-liste__periode {
+  min-width: 0;
+}
+
+@media (max-width: 40rem) {
+  .ligne-liste.a-logos .ligne-liste__item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ligne-liste__logo {
+    align-self: start;
+  }
+
+  .ligne-liste__item,
+  .ligne-liste.sans-periode .ligne-liste__item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ligne-liste__periode {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+.ligne-liste__liens {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 0 1.25rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.ligne-liste__liens a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+}

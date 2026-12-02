@@ -1,0 +1,159 @@
+[
+  {
+    "id": "nantes-licence",
+    "lieu": "Nantes",
+    "structure": "Institut de géographie et d'aménagement régional (IGARUN), Nantes Université",
+    "libelleCourt": "Licence",
+    "role": "Licence Géographie & Aménagement",
+    "periode": "2019 – 2022",
+    "lng": -1.5492639,
+    "lat": 47.2461288,
+    "zoom": 11,
+    "texte": "Les bases : lire un territoire, poser une problématique d'aménagement et produire mes premières cartes thématiques.",
+    "appris": [
+      "Géographie humaine et environnementale : population, mondialisations, géopolitique, eau, aménagement des territoires",
+      "Terrain : ateliers de terrain, lectures paysagères, enquêtes",
+      "Cartographie : cartographie statistique, photo-interprétation, géomatique",
+      "Méthodes : statistiques spatiales, approches qualitatives, compétences numériques, anglais"
+    ],
+    "adresse": "Chemin de la Censive du Tertre, 44300 Nantes"
+  },
+  {
+    "id": "saint-etienne-m1",
+    "lieu": "Saint-Étienne",
+    "structure": "Université Jean Monnet",
+    "libelleCourt": "M1",
+    "role": "Master 1 Géographie Numérique & Géomatique (GéoNum)",
+    "periode": "2023 – 2024",
+    "lng": 4.3925664,
+    "lat": 45.4261167,
+    "zoom": 11,
+    "texte": "Une maîtrise outillée des SIG : mesurer, projeter et traiter l'image du territoire, du relevé GNSS aux services web OGC.",
+    "appris": [
+      "Géomatique : information spatiale, analyse spatiale, cartographie et sémiologie",
+      "Informatique : algorithmique, bases de données relationnelles, PostGIS",
+      "Pratique : topographie et projections, ArcGIS, FME",
+      "Méthodes et usages : analyse raster, télédétection, Géoweb, gestion de projet"
+    ]
+  },
+  {
+    "id": "tours-geovelo",
+    "lieu": "Tours",
+    "structure": "Geovelo",
+    "libelleCourt": "Geovelo",
+    "role": "Stage SIG & Data OSM",
+    "periode": "mars – juillet 2024",
+    "lng": 0.6889268,
+    "lat": 47.3900474,
+    "zoom": 11,
+    "texte": "Le référentiel cyclable d'une application utilisée au quotidien : de la donnée OSM brute à des indicateurs pour les clients.",
+    "appris": [
+      "Structurer et qualifier des données OSM complexes sous JOSM",
+      "Automatiser un reporting client avec Python et QGIS",
+      "Construire des indicateurs de performance territoriaux"
+    ],
+    "logo": "logos/geovelo.svg",
+    "logoLargeur": 201,
+    "logoHauteur": 155,
+    "fait": [
+      "Référentiel cyclable : numérisation d'aménagements vélo dans OpenStreetMap sous JOSM, au standard BNAC, pour des collectivités de la commune à la région (dont l'Île-de-France pour les Jeux Olympiques de Paris 2024)",
+      "Rapport d'intégration client : graphiques générés automatiquement en Python (PostgreSQL ou CSV) et intégrés à l'atlas QGIS envoyé aux collectivités"
+    ],
+    "visuels": [
+      {
+        "puce": 0,
+        "src": "realisations/referentiel-cyclable-1.webp",
+        "legende": "Numérisation d'aménagements cyclables sous JOSM."
+      },
+      {
+        "puce": 0,
+        "src": "realisations/geovelo-contributions-osm.webp",
+        "legende": "Mes contributions OpenStreetMap pendant le stage."
+      },
+      {
+        "puce": 1,
+        "src": "realisations/reporting-client-automatise-1.webp",
+        "legende": "Page du rapport d'intégration envoyé aux collectivités."
+      }
+    ]
+  },
+  {
+    "id": "lyon-m2",
+    "lieu": "Lyon",
+    "structure": "Université Lumière Lyon 2",
+    "libelleCourt": "M2",
+    "role": "Master 2 Géographie Numérique & Géomatique (GéoNum), mention Bien",
+    "periode": "2024 – 2025",
+    "adresse": "Campus Porte des Alpes, Bron",
+    "lng": 4.9175834,
+    "lat": 45.7206314,
+    "zoom": 11,
+    "texte": "Une géomatique intégrée et automatisable : Python et SQL au service de chaînes de traitement reproductibles.",
+    "appris": [
+      "Données : modélisation, SGBD spatiaux, qualité et stratégie de gestion",
+      "Méthodes : géostatistique, cartographie dynamique et geodataviz, SIG 3D et réalité virtuelle",
+      "Programmation : langages du Géoweb, développement web et WebMapping",
+      "Projets : projet géonumérique, stage et portefeuille de compétences"
+    ]
+  },
+  {
+    "id": "nantes-sncf",
+    "lieu": "Nantes",
+    "structure": "SNCF Connect & Tech",
+    "libelleCourt": "SNCF",
+    "role": "Géomaticien, ingénieur carto web",
+    "periode": "stage M2 mars–sept. 2025, puis CDD depuis oct. 2025",
+    "lng": -1.5536,
+    "lat": 47.2184,
+    "zoom": 11,
+    "texte": "J'ai travaillé sur le projet Tesmo Maps, dont l'ambition était de bâtir le socle cartographique libre et souverain du groupe SNCF. Ce socle comptait trois parties : les fonds de carte, le géocodage et le calcul d'itinéraire à la voie.",
+    "appris": [
+      "Styles MapLibre en Style-as-Code : versionnés, modulaires, multi-clients",
+      "Schémas de tuiles vectorielles : Shortbread, Protomaps, OpenMapTiles",
+      "Outils internes de prévisualisation et de QA de styles (React + MapLibre)",
+      "Cartographie indoor multi-niveaux à partir du modèle OSM",
+      "Données OSM à l'échelle européenne : 2 700 objets intégrés",
+      "R&D : étude du routing multimodal (MOTIS), essai de schématisation de réseau (LOOM)"
+    ],
+    "logo": "logos/sncf-connect-light.png",
+    "logoLargeur": 2183,
+    "logoHauteur": 677,
+    "logoSombre": "logos/sncf-connect-dark.png",
+    "fait": [
+      "Styles de cartes vectoriels : je les conçois sur mesure, de la maquette du designer jusqu'aux filtres sur la donnée OSM, en production chez des clients externes",
+      "Cartographie embarquée : refonte du fond de carte affiché à bord des 300 TGV InOui, avec les Product Designers",
+      "Plus de 2 700 objets intégrés dans OpenStreetMap : à partir de référentiels hétérogènes (Python, R), avec un script automatisé d'enrichissement, en concertation avec la communauté",
+      "Cartographie indoor : conception d'un schéma de données à partir de Planetiler et réalisation d'un style indoor, preuve de concept en production",
+      "R&D : étude du routing multimodal MOTIS et de son implantation ; essai d'automatisation de fonds de plan de réseau schématiques (LOOM)",
+      "Accessibilité : styles conformes (RGAA, daltonisme, dyslexie) et chartes métiers ; référent métier pour les équipes et les clients",
+      "Rayonnement : pitch du produit à VivaTech ; intervenant à State of the Map (conférence mondiale), sur le « Style as Code »"
+    ],
+    "visuels": [
+      {
+        "puce": 1,
+        "src": "realisations/fonds-de-carte-tgv-inoui-1.webp",
+        "legende": "Écran « Mon voyage » à bord d'un TGV InOui : le fond de carte refait."
+      },
+      {
+        "puce": 2,
+        "src": "realisations/objets-integres-osm-1.webp",
+        "legende": "Import des données SNCF dans OpenStreetMap."
+      },
+      {
+        "puce": 3,
+        "src": "realisations/indoor-montparnasse.webp",
+        "legende": "Gare Montparnasse, étage par étage : la carte indoor, niveau par niveau."
+      },
+      {
+        "puce": 5,
+        "src": "realisations/accessibilite-daltonisme.webp",
+        "legende": "Fond de carte adapté à la vision des couleurs (daltonisme)."
+      },
+      {
+        "puce": 6,
+        "src": "realisations/vivatech-stand.webp",
+        "legende": "Présentation du produit sur le stand SNCF Connect & Tech à VivaTech."
+      }
+    ]
+  }
+]

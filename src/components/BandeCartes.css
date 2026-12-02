@@ -1,0 +1,68 @@
+.bande-cartes {
+  min-width: 0;
+}
+
+.bande-cartes__entete {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin: 0 0 0.5rem;
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.bande-cartes__toutes {
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .bande-cartes__toutes {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+.bande-cartes__liste {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bande-cartes__item {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .bande-cartes__liste {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.bande-cartes__lien {
+  display: block;
+}
+
+.bande-cartes__lien img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.bande-cartes__lien:hover img {
+  border-color: var(--ink);
+}
+
+.bande-cartes__lien:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}

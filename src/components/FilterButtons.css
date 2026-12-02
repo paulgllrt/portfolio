@@ -1,0 +1,33 @@
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-buttons__bouton {
+  min-height: 44px;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: transparent;
+  font-family: var(--f-mono);
+  font-size: 0.8125rem;
+}
+
+.filter-buttons__bouton:hover {
+  border-color: var(--ink);
+}
+
+.filter-buttons__bouton[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.filter-buttons__compteur {
+  color: var(--muted);
+}
+
+.filter-buttons__bouton[aria-pressed='true'] .filter-buttons__compteur {
+  color: inherit;
+}
