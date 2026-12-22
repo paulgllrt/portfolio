@@ -8,10 +8,10 @@ const lignes = () => within(screen.getByRole('table')).getAllByRole('row').lengt
 
 describe('Filtres de Réalisations', () => {
   it('?structure= ne garde que les réalisations de cette structure', () => {
-    const structure = 'Geovelo';
+    const structure = 'SNCF Connect & Tech';
     const attendu = realisations.filter((r) => r.structure === structure).length;
     render(
-      <MemoryRouter initialEntries={[`/realisations?structure=${structure}`]}>
+      <MemoryRouter initialEntries={[`/realisations?structure=${encodeURIComponent(structure)}`]}>
         <Realisations />
       </MemoryRouter>,
     );

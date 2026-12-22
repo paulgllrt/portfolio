@@ -45,6 +45,7 @@ const TOUTES: readonly Rubrique[] = [
     sousRubriques: [
       { label: 'Projets', path: '/realisations' },
       { label: 'OpenStreetMap', path: '/realisations/osm' },
+      { label: 'Code', path: '/realisations/code' },
     ],
   },
   { id: 'cartes', label: 'Cartes', path: '/cartes', couleur: '--c-cartes', pastille: true },

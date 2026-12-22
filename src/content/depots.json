@@ -1,0 +1,20 @@
+[
+  {
+    "nom": "style-as-code",
+    "url": "https://github.com/paulgllrt/style-as-code",
+    "annee": 2026,
+    "langage": "JavaScript · React",
+    "licence": "MIT",
+    "description": "MapLibre Style Viewer, en version communautaire : une application pour créer, comparer et inspecter des styles MapLibre, avec des exemples OpenMapTiles, Protomaps et Shortbread. Elle fonctionne sans clé API.",
+    "fiche": "style-as-code"
+  },
+  {
+    "nom": "import-gares-sncf",
+    "url": "https://github.com/paulgllrt/import-gares-sncf",
+    "annee": 2025,
+    "langage": "Python",
+    "licence": "MIT",
+    "description": "Script qui récupère les gares d'OpenStreetMap via Overpass, les croise avec les codes UIC et RESARAIL, ajoute les tags ref:FR:uic8, ref:FR:sncf:resarail et railway:ref, puis produit un fichier .osm à valider dans JOSM.",
+    "fiche": "objets-integres-osm"
+  }
+]

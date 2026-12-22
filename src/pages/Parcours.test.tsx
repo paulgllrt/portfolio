@@ -81,12 +81,10 @@ describe('Parcours (plan de réseau)', () => {
     expect(logo).toHaveAttribute('loading', 'lazy');
   });
 
-  it('affiche l’accroche seule, sans à-propos ni phrase de recherche', () => {
+  it('affiche l’accroche seule, sans phrase de recherche', () => {
     rendre();
     expect(screen.getByText(site.accroche)).toBeInTheDocument();
-    expect(screen.queryByText(site.apropos)).toBeNull();
     expect(screen.queryByText(site.recherche)).toBeNull();
-    expect(screen.queryByText(site.cvLegende)).toBeNull();
     expect(screen.queryByRole('list', { name: 'Chiffres clés' })).toBeNull();
     expect(screen.queryByRole('link', { name: /Voir la vidéo/ })).toBeNull();
   });

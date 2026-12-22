@@ -50,25 +50,26 @@ function rendre() {
 }
 
 describe('Osm', () => {
-  it('additionne les comptes dans les chiffres clés, avec le détail par compte', () => {
+  it('additionne les comptes dans une phrase, et détaille chaque compte sur la frise', () => {
     rendre();
-    const chiffres = screen.getByRole('heading', { name: /En chiffres/ });
-    expect(chiffres).toHaveTextContent('En chiffres, de mars 2024 à janvier 2025');
-    const modifications = screen.getByText('modifications', { selector: 'dt' }).parentElement;
-    expect(modifications).toHaveTextContent('120');
-    expect(modifications).toHaveTextContent('Perso100');
-    expect(modifications).toHaveTextContent('Stage20');
-    const jours = screen.getByText('jours de contribution', { selector: 'dt' }).parentElement;
-    expect(jours).toHaveTextContent('3');
-    expect(
-      screen.getByText('Données OpenStreetMap figées au 1 décembre 2026.'),
-    ).toBeInTheDocument();
+    const resume = screen.getByText(/^Au total/);
+    expect(resume).toHaveTextContent(
+      'Au total, 120 modifications en 5 changesets, sur 3 jours entre mars 2024 et janvier 2025.',
+    );
+    expect(resume).toHaveTextContent('Données figées au 1 décembre 2026.');
+    const perso = screen.getByRole('button', { name: /^Perso/ });
+    expect(perso).toHaveTextContent('100 modifications · 3 changesets');
+    expect(perso).toHaveTextContent('2 jours · mars 2024 · JOSM');
+    expect(screen.getByRole('link', { name: /Compte_B/ })).toHaveAttribute(
+      'href',
+      'https://www.openstreetmap.org/user/Compte_B',
+    );
   });
 
   it('filtre le calendrier sur le compte choisi, puis revient à tous les comptes', () => {
     rendre();
     const tous = screen.getByRole('button', { name: 'Tous les comptes' });
-    const compteB = screen.getByRole('button', { name: 'Stage' });
+    const compteB = screen.getByRole('button', { name: /^Stage/ });
     expect(tous).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByLabelText('12 mars 2024 · 85 modifications · Perso')).toBeInTheDocument();
     // Jour partagé : la couleur et le libellé suivent le compte qui a le plus contribué.
@@ -81,7 +82,7 @@ describe('Osm', () => {
     expect(screen.getByLabelText('15 mars 2024 · 5 modifications · Stage')).toBeInTheDocument();
     expect(screen.getByLabelText('2 janvier 2025 · 15 modifications · Stage')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Perso' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Perso/ }));
     // Compte_A n'a rien en 2025 : l'année disparaît du calendrier.
     expect(screen.queryByLabelText(/janvier 2025 ·/)).not.toBeInTheDocument();
     expect(screen.getByLabelText('15 mars 2024 · 15 modifications · Perso')).toBeInTheDocument();

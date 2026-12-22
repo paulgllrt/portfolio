@@ -5,21 +5,6 @@ export interface SiteLiens {
   osm: string;
 }
 
-export interface Chiffre {
-  valeur: string;
-  libelle: string;
-}
-
-export interface Intervention {
-  titre: string;
-  evenement: string;
-  date: string;
-  /** Vidéo de l'intervention (lien externe). */
-  lien: string;
-  /** Page du programme de l'événement (lien externe). */
-  programme: string;
-}
-
 export interface Site {
   nom: string;
   titre: string;
@@ -32,20 +17,10 @@ export interface Site {
   /** Page Contact : légende de la carte de localisation. */
   localisation: string;
   accroche: string;
-  /** Ancienne accroche, conservée en données et non affichée. */
-  accroche_precedente?: string;
   /** Ligne en mono sous le nom, en tête de l'accueil. */
   intro: string;
   /** Phrase de recherche d'emploi (non affichée sur l'accueil). */
   recherche: string;
-  /** Légende sous l'aperçu du CV, sur l'accueil. */
-  cvLegende: string;
-  /** Phrases de présentation (non affichées sur l'accueil). */
-  apropos: string;
-  /** Ancien texte d'à-propos, conservé en données et non affiché. */
-  apropos_long?: string;
-  chiffres: Chiffre[];
-  interventions: Intervention[];
   email: string;
   /** Faux : rubrique Réalisations masquée (menu, routes, liens), données conservées. */
   realisationsPubliees: boolean;
@@ -55,6 +30,8 @@ export interface Site {
     realisations: string;
     contact: string;
     cartes: string;
+    /** Page Réalisations › Code. */
+    code: string;
     /** Page `/osm` : titre et texte d'introduction. */
     osm: { titre: string; texte: string };
   };
@@ -281,4 +258,16 @@ export interface Carte {
   accueilOrdre?: number;
   /** Vidéo MP4 (chemin dans public/) affichée à la place de l'image en grand. */
   video?: string;
+}
+
+/** Dépôt de code public, listé dans Réalisations › Code. */
+export interface Depot {
+  nom: string;
+  url: string;
+  annee: number;
+  langage: string;
+  licence: string;
+  description: string;
+  /** Slug de la fiche Réalisation liée, s'il y en a une. */
+  fiche?: string;
 }

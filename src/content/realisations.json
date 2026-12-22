@@ -68,39 +68,5 @@
       "methode": "Croiser les bases. Des scripts R nettoient les codes et les noms, joignent les bases par code UIC ou RESARAIL, puis comparent les noms (distance de Levenshtein). Une gare est jugée cohérente quand au moins trois bases donnent un nom proche. Premier constat : 81,9 % des codes UIC sont cohérents, contre 45,9 % des codes RESARAIL. Dans QGIS, la comparaison sur la carte a fait ressortir des gares « fantômes », fermées depuis des décennies (sur l'île d'Oléron, en Corse…). Résultat : une base enrichie, avec des codes et des positions vérifiés.\n\nTrouver comment importer. Il n'existait pas de méthode toute faite. J'ai écarté le greffon Conflation de JOSM (on voulait tout faire en code, pour pouvoir le refaire) et la base OSM interne du projet (il y manquait les versions des objets). J'ai donc écrit un script Python : il récupère les gares OSM avec Overpass, ramène chaque objet à un point, l'associe à la base enrichie par code UIC (avec un contrôle de distance), puis produit un fichier .osm et un journal CSV. Chaque gare est soit enrichie, soit créée, soit mise de côté pour une vérification à la main. Le fichier est relu dans JOSM avant l'envoi.\n\nDiscuter avec la communauté. J'ai présenté le projet sur le forum des imports d'OSM France. La discussion a fait abandonner une balise uic8, redondante avec uic_ref. Et après un premier lot, des contributeurs ont signalé que remplacer name par le nom officiel cassait des noms (Loos-lez-Lille devenu « Loos lez Lille »). On a donc laissé name tranquille et mis le nom officiel dans official_name.",
       "resultat": "2 798 gares traitées : railway:ref ajouté à 2 608 gares, official_name à 2 357, ref:FR:sncf:resarail à 2 798, et quelques gares créées là où il en manquait. Le script est public : [import-gares-sncf](https://github.com/paulgllrt/import-gares-sncf).\n\nCe que j'en retiens : l'automatisation atteint vite ses limites sur les objets déjà très retouchés par la communauté, et la vraie question reste l'entretien de ces données dans le temps. Une piste aurait été un script Osmium qui compare régulièrement OSM et les bases internes."
     }
-  },
-  {
-    "slug": "referentiel-cyclable",
-    "titre": "Geovelo : aménagements cyclables et rapports aux collectivités",
-    "resume": "Numérisation d'aménagements vélo dans OpenStreetMap au standard BNAC, et refonte du rapport envoyé aux collectivités, avec des graphiques générés en Python.",
-    "annee": "2024",
-    "structure": "Geovelo",
-    "technos": ["JOSM", "QGIS", "OpenStreetMap", "Python", "PostgreSQL"],
-    "captures": [
-      {
-        "src": "realisations/referentiel-cyclable-1.webp",
-        "legende": "Numérisation sous JOSM d'un secteur de Paris : un style de coloriage dédié met en évidence les aménagements cyclables (en rose)."
-      },
-      {
-        "src": "realisations/reporting-client-automatise-1.webp",
-        "legende": "Une page du rapport d'intégration envoyé à une collectivité : tableau d'état d'intégration, graphique en anneau généré par script et carte des aménagements."
-      },
-      {
-        "src": "realisations/reporting-client-automatise-2.webp",
-        "legende": "La page « origine des données » : où se trouvent les aménagements et les parkings vélo que la collectivité nous a transmis."
-      },
-      {
-        "src": "realisations/reporting-client-automatise-3.webp",
-        "legende": "Le graphique en anneau produit par le script Python : part des aménagements déjà intégrés, intégrés, à améliorer ou en doute."
-      }
-    ],
-    "sections": {
-      "contexte": "Geovelo calcule ses itinéraires vélo sur OpenStreetMap : la qualité des aménagements cyclables dans OSM fait la qualité de l'application. Pour ses clients, des communes jusqu'à la région, l'équipe numérise leurs aménagements et stationnements vélo dans OSM, puis leur envoie un rapport.",
-      "donnees": "Données des collectivités (shapefiles, parfois plans ou cartes annotées), vérifiées sur les vues immersives Panoramax et Mapillary, et structurées selon le schéma national BNAC (Base nationale des aménagements cyclables).",
-      "methode": "Numériser. Sous JOSM, avec des styles dédiés au vélo. Chaque aménagement doit être confirmé par deux sources ; sinon il est marqué « en doute » avec un commentaire pour le client. Une grande partie du travail a été d'uniformiser des tags déjà présents mais mal renseignés, sur des territoires allant de petites communes à l'Île-de-France avant les Jeux olympiques de 2024.\n\nRefaire le rapport. En réunion client, on a vu que le rapport était lu en diagonale et que ses tableaux étaient mal compris. Après avoir écarté DataPlotly et R (que personne d'autre dans l'équipe n'aurait pu maintenir), j'ai écrit un script Python (Matplotlib, Seaborn) qui génère un graphique par commune depuis PostgreSQL ou un CSV. Les graphiques s'insèrent seuls dans l'atlas QGIS. J'ai ajouté une page « origine des données » et écrit le mode d'emploi pour l'équipe.",
-      "resultat": "Des aménagements intégrés et normalisés dans OSM pour les collectivités clientes, et un rapport plus lisible, que l'équipe produit sans moi. Une piste a échoué : un graphique radar avant/après, illisible car les données évoluaient trop peu."
-    },
-    "lng": 0.6848,
-    "lat": 47.3941
   }
 ]

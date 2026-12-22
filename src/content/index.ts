@@ -1,10 +1,11 @@
-import type { Carte, Cv, EtapeParcours, Realisation, Savoir, Site } from './types';
+import type { Carte, Cv, Depot, EtapeParcours, Realisation, Savoir, Site } from './types';
 import siteData from './site.json';
 import parcoursData from './parcours.json';
 import realisationsData from './realisations.json';
 import savoirsData from './savoirs.json';
 import cartesData from './cartes.json';
 import cvData from './cv.json';
+import depotsData from './depots.json';
 
 // Les annotations font vérifier la forme des JSON par TypeScript à la compilation.
 export const site: Site = siteData;
@@ -14,6 +15,7 @@ export const realisations: Realisation[] = realisationsData;
 export const savoirs: Savoir[] = savoirsData;
 export const cartes: Carte[] = cartesData;
 export const cv: Cv = cvData;
+export const depots: Depot[] = depotsData;
 
 export type * from './types';
 

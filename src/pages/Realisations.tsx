@@ -1,5 +1,4 @@
 import { useSearchParams } from 'react-router-dom';
-import { FeaturedRealisation } from '../components/FeaturedRealisation';
 import { texteBrut } from '../components/documentMeta';
 import { PageTitle } from '../components/PageTitle';
 import { RealisationsTable } from '../components/RealisationsTable';
@@ -27,7 +26,6 @@ export function Realisations() {
   const requested = searchParams.get('techno');
   const active = technos.some((t) => t.nom === requested) ? requested : null;
   const visibles = active ? portee.filter((r) => r.technos.includes(active)) : portee;
-  const aLaUne = visibles.find((r) => r.aLaUne);
 
   const maj = (techno: string | null, struct: string | null) => {
     const params: Record<string, string> = {};
@@ -62,8 +60,6 @@ export function Realisations() {
           </button>
         </p>
       )}
-
-      {aLaUne && <FeaturedRealisation realisation={aLaUne} />}
 
       <section className="realisations__liste" aria-labelledby="realisations-liste-titre">
         <h2 id="realisations-liste-titre" className="realisations__liste-titre">

@@ -28,26 +28,31 @@
   vertical-align: top;
 }
 
-.realisations-table__annee,
-.realisations-table__ou,
-.realisations-table__outils {
-  font-family: var(--f-mono);
-  font-size: 0.8125rem;
+.realisations-table__image {
+  width: 13rem;
+}
+
+.realisations-table__image img {
+  display: block;
+  width: 12rem;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  object-position: top left;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+}
+
+.realisations-table__meta {
+  margin-bottom: 0.25rem;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 
-.realisations-table__annee {
-  width: 6rem;
-  white-space: nowrap;
-}
-
-.realisations-table__ou {
-  width: 14rem;
-}
-
 .realisations-table__outils {
-  width: 14rem;
-  color: var(--ink);
+  width: 13rem;
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 .realisations-table__lien {
@@ -110,7 +115,12 @@
     margin-block: 0.25rem 0.5rem;
   }
 
-  .realisations-table__ou::before,
+  .realisations-table__image img {
+    width: 100%;
+    max-width: 24rem;
+    margin-bottom: 0.75rem;
+  }
+
   .realisations-table__outils::before {
     content: attr(data-label) ' · ';
     color: var(--muted);

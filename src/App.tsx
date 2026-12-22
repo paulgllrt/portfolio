@@ -14,6 +14,7 @@ const Realisation = page(() => import('./pages/Realisation'), 'Realisation');
 const Cartes = page(() => import('./pages/Cartes'), 'Cartes');
 const Contact = page(() => import('./pages/Contact'), 'Contact');
 const Osm = page(() => import('./pages/Osm'), 'Osm');
+const Code = page(() => import('./pages/Code'), 'Code');
 
 export function App() {
   return (
@@ -24,6 +25,10 @@ export function App() {
           <Route
             path="realisations"
             element={realisationsPubliees ? <Realisations /> : <Navigate to="/" replace />}
+          />
+          <Route
+            path="realisations/code"
+            element={realisationsPubliees ? <Code /> : <Navigate to="/" replace />}
           />
           <Route
             path="realisations/osm"

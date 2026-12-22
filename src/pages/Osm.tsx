@@ -123,28 +123,16 @@ export function Osm({ donnees = OSM }: OsmProps) {
     </span>
   );
 
-  const chiffres: { cle: string; unite: string; total: number; parCompte: number[] }[] = [
-    {
-      cle: 'modifications',
-      unite: 'modifications',
-      total: total.modifications,
-      parCompte: comptes.map((c) => c.modifications),
-    },
-    {
-      cle: 'changesets',
-      unite: 'changesets',
-      total: total.changesets,
-      parCompte: comptes.map((c) => c.changesets),
-    },
-    {
-      cle: 'jours',
-      unite: 'jours de contribution',
-      total: Object.keys(donnees.jours).length,
-      parCompte: comptes.map(
-        (c) => Object.values(donnees.jours).filter((j) => (j[c.pseudo] ?? 0) > 0).length,
-      ),
-    },
-  ];
+  // Axe de la frise : du 1er janvier de la première année au 31 décembre de la dernière.
+  const anneeDebut = Number((total.premier ?? donnees.genere).slice(0, 4));
+  const anneeFin = Number((total.dernier ?? donnees.genere).slice(0, 4));
+  const debutAxe = Date.UTC(anneeDebut, 0, 1);
+  const finAxe = Date.UTC(anneeFin + 1, 0, 1);
+  const position = (jour: string) =>
+    ((new Date(jour).getTime() - debutAxe) / (finAxe - debutAxe)) * 100;
+  const annees = Array.from({ length: anneeFin - anneeDebut + 1 }, (_, i) => anneeDebut + i);
+  const joursActifs = (c: OsmCompte) =>
+    Object.values(donnees.jours).filter((j) => (j[c.pseudo] ?? 0) > 0).length;
 
   return (
     <>
@@ -155,80 +143,86 @@ export function Osm({ donnees = OSM }: OsmProps) {
         </div>
       </PageTitle>
 
-      <section className="osm__bloc" aria-labelledby="osm-chiffres">
-        <h2 id="osm-chiffres" className="osm__sous-titre">
-          En chiffres, de {mois(total.premier)} à {mois(total.dernier)}
-        </h2>
-        <dl className="osm-chiffres">
-          {chiffres.map((ch) => (
-            <div key={ch.cle} className="osm-chiffres__item">
-              <dt className="osm-chiffres__unite">{ch.unite}</dt>
-              <dd className="osm-chiffres__total">{nombre(ch.total)}</dd>
-              <dd className="osm-chiffres__barre" aria-hidden="true">
-                {comptes.map((c, i) =>
-                  (ch.parCompte[i] ?? 0) > 0 ? (
-                    <span
-                      key={c.pseudo}
-                      className={
-                        compte === null || compte === i
-                          ? 'osm-chiffres__part'
-                          : 'osm-chiffres__part osm-chiffres__part--effacee'
-                      }
-                      style={{ ...couleur(c.couleur), flexGrow: ch.parCompte[i] ?? 0 }}
-                      title={`${c.contexte} : ${nombre(ch.parCompte[i] ?? 0)} ${ch.unite}`}
-                    />
-                  ) : null,
-                )}
-              </dd>
-              <dd>
-                <ul className="osm-chiffres__detail">
-                  {comptes.map((c, i) => (
-                    <li
-                      key={c.pseudo}
-                      className={compte === null || compte === i ? undefined : 'osm-efface'}
-                    >
-                      <span
-                        className="osm-pastille"
-                        style={couleur(c.couleur)}
-                        aria-hidden="true"
-                      />
-                      <span className="osm-chiffres__compte">{c.contexte}</span>
-                      <span className="osm-chiffres__valeur">{nombre(ch.parCompte[i] ?? 0)}</span>
-                    </li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <p className="osm__source">Données OpenStreetMap figées au {date(donnees.genere)}.</p>
-      </section>
+      <p className="osm__resume">
+        Au total, {nombre(total.modifications)} modifications en {nombre(total.changesets)}{' '}
+        changesets, sur {nombre(Object.keys(donnees.jours).length)} jours entre{' '}
+        {mois(total.premier)} et {mois(total.dernier)}.
+        <span className="osm__source">Données figées au {date(donnees.genere)}.</span>
+      </p>
 
-      <div className="osm-filtres" role="group" aria-label="Afficher sur la carte et le calendrier">
-        <span className="osm-filtres__libelle" aria-hidden="true">
-          Afficher :
-        </span>
-        <button
-          type="button"
-          className="osm-filtres__bouton"
-          aria-pressed={compte === null}
-          onClick={() => choisir(null)}
-        >
-          Tous les comptes
-        </button>
-        {comptes.map((c, index) => (
+      <section className="osm__bloc" aria-labelledby="osm-comptes">
+        <div className="osm__entete">
+          <h2 id="osm-comptes" className="osm__sous-titre">
+            Mes comptes
+          </h2>
           <button
-            key={c.pseudo}
             type="button"
-            className="osm-filtres__bouton"
-            aria-pressed={index === compte}
-            onClick={() => choisir(index === compte ? null : index)}
+            className="osm-frise__tous"
+            aria-pressed={compte === null}
+            onClick={() => choisir(null)}
           >
-            <span className="osm-pastille" style={couleur(c.couleur)} aria-hidden="true" />
-            {c.contexte}
+            Tous les comptes
           </button>
-        ))}
-      </div>
+        </div>
+        <p className="osm__aide">
+          Un clic sur une ligne l’isole dans le calendrier et sur la carte.
+        </p>
+
+        <div className="osm-frise">
+          <ol className="osm-frise__axe" aria-hidden="true">
+            {annees.map((a) => (
+              <li
+                key={a}
+                style={{ left: `${position(`${a}-01-01`)}%` } as CSSProperties}
+                className="osm-frise__annee"
+              >
+                {a}
+              </li>
+            ))}
+          </ol>
+          <ul className="osm-frise__lignes">
+            {comptes.map((c, index) => {
+              const actif = index === compte;
+              const efface = compte !== null && !actif;
+              const debut = position(c.premier ?? donnees.genere);
+              const fin = position(c.dernier ?? donnees.genere);
+              return (
+                <li
+                  key={c.pseudo}
+                  className={`osm-frise__ligne${efface ? ' osm-frise__ligne--effacee' : ''}`}
+                  style={couleur(c.couleur)}
+                >
+                  <button
+                    type="button"
+                    className="osm-frise__bouton"
+                    aria-pressed={actif}
+                    onClick={() => choisir(actif ? null : index)}
+                  >
+                    <span className="osm-frise__nom">{c.contexte}</span>
+                    <span className="osm-frise__chiffres">
+                      {nombre(c.modifications)} modifications · {nombre(c.changesets)} changesets
+                    </span>
+                    <span className="osm-frise__chiffres">
+                      {nombre(joursActifs(c))} jours · {periode(c.premier, c.dernier)} ·{' '}
+                      {editeurPrincipal(c.editeurs)}
+                    </span>
+                  </button>
+                  <span className="osm-frise__piste" aria-hidden="true">
+                    <span
+                      className="osm-frise__trace"
+                      style={{ left: `${debut}%`, width: `${Math.max(fin - debut, 0.5)}%` }}
+                    />
+                  </span>
+                  <a className="osm-frise__profil" href={c.profil} rel="noopener noreferrer">
+                    {c.pseudo}
+                    <span className="visually-hidden"> (profil OpenStreetMap)</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
 
       <div className="osm__vues">
         <section className="osm__bloc osm__bloc--calendrier" aria-labelledby="osm-calendrier">
@@ -257,66 +251,6 @@ export function Osm({ donnees = OSM }: OsmProps) {
           />
         </section>
       </div>
-
-      <section className="osm__bloc" aria-labelledby="osm-comptes">
-        <h2 id="osm-comptes" className="osm__sous-titre">
-          Détail par compte
-        </h2>
-        <table className="osm-comptes">
-          <thead>
-            <tr>
-              <th scope="col">compte</th>
-              <th scope="col" className="osm-comptes__nombre">
-                changesets
-              </th>
-              <th scope="col" className="osm-comptes__nombre">
-                modifications
-              </th>
-              <th scope="col">période</th>
-              <th scope="col">éditeur</th>
-              <th scope="col">profil OSM</th>
-            </tr>
-          </thead>
-          <tbody>
-            {comptes.map((c) => (
-              <tr key={c.pseudo}>
-                <th scope="row">
-                  <span className="osm-pastille" style={couleur(c.couleur)} aria-hidden="true" />
-                  {c.contexte}
-                </th>
-                <td className="osm-comptes__nombre" data-unite="changesets">
-                  {nombre(c.changesets)}
-                </td>
-                <td className="osm-comptes__nombre" data-unite="modifications">
-                  {nombre(c.modifications)}
-                </td>
-                <td>{periode(c.premier, c.dernier)}</td>
-                <td>{editeurPrincipal(c.editeurs)}</td>
-                <td>
-                  <a className="osm-comptes__profil" href={c.profil} rel="noopener noreferrer">
-                    {c.pseudo}
-                    <span className="visually-hidden"> (profil OpenStreetMap)</span>
-                  </a>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-          <tfoot>
-            <tr>
-              <th scope="row">Total</th>
-              <td className="osm-comptes__nombre" data-unite="changesets">
-                {nombre(total.changesets)}
-              </td>
-              <td className="osm-comptes__nombre" data-unite="modifications">
-                {nombre(total.modifications)}
-              </td>
-              <td>{periode(total.premier, total.dernier)}</td>
-              <td>{editeurPrincipal(total.editeurs)}</td>
-              <td />
-            </tr>
-          </tfoot>
-        </table>
-      </section>
     </>
   );
 }

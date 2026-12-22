@@ -135,10 +135,6 @@
           "titre": "Écologie et mobilités douces",
           "liens": [
             {
-              "texte": "Réalisation : référentiel cyclable",
-              "chemin": "/realisations/referentiel-cyclable"
-            },
-            {
               "texte": "J26 · Toutes les rivières n'ont pas le même été",
               "chemin": "/cartes?carte=2026-j26"
             }
