@@ -13,22 +13,15 @@ const rendre = (stations: StationCv[]) =>
 
 describe('ExperienceList', () => {
   it.runIf(realisationsPubliees)(
-    'le diaporama ne montre que des réalisations, pas les cartes du challenge',
+    'garde les captures liées aux puces et renvoie vers les réalisations',
     () => {
       rendre([{ id: 'sncf', titre: 'SNCF', parcoursId: 'nantes-sncf' }]);
-      const attendues = realisations.filter(
-        (r) => r.structure === 'SNCF Connect & Tech' && r.captures.length > 0,
-      ).length;
-      expect(attendues).toBeGreaterThan(0);
+      expect(realisations.some((r) => r.structure === 'SNCF Connect & Tech')).toBe(true);
       expect(screen.queryByRole('link', { name: 'Voir la carte' })).toBeNull();
-      const total = attendues > 6 ? attendues : 0;
-      if (total) expect(screen.getByText(`1 / ${total}`)).toBeInTheDocument();
-      else {
-        expect(screen.getAllByRole('button', { name: /^Image \d+ sur \d+$/ })).toHaveLength(
-          attendues,
-        );
-      }
-      expect(screen.getByRole('link', { name: 'Voir la réalisation' })).toBeInTheDocument();
+      expect(
+        screen.getByRole('complementary', { name: 'Images : SNCF Connect & Tech' }),
+      ).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: 'Voir les réalisations' })).toBeInTheDocument();
     },
   );
 

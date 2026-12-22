@@ -8,11 +8,11 @@
     "logo": "logos/outils/qgis.webp"
   },
   {
-    "id": "arcgis",
+    "id": "josm",
     "bloc": "SIG & conception cartographique",
-    "nom": "ArcGIS",
-    "stationId": "saint-etienne-m1",
-    "logo": "logos/outils/arcgis.webp"
+    "nom": "JOSM",
+    "stationId": "tours-geovelo",
+    "logo": "logos/outils/josm.svg"
   },
   {
     "id": "maplibre-gl-js",
@@ -21,6 +21,46 @@
     "stationId": "nantes-sncf",
     "techno": "MapLibre",
     "logo": "logos/outils/maplibre-gl-js.webp"
+  },
+  {
+    "id": "maputnik",
+    "bloc": "SIG & conception cartographique",
+    "nom": "Maputnik",
+    "stationId": "nantes-sncf",
+    "logo": "logos/outils/maputnik.webp"
+  },
+  {
+    "id": "semiologie-graphique",
+    "bloc": "SIG & conception cartographique",
+    "nom": "Sémiologie graphique et symbologie",
+    "stationId": "saint-etienne-m1"
+  },
+  {
+    "id": "accessibilite-des-cartes",
+    "bloc": "SIG & conception cartographique",
+    "nom": "Accessibilité des cartes",
+    "stationId": "nantes-sncf"
+  },
+  {
+    "id": "figma",
+    "bloc": "SIG & conception cartographique",
+    "nom": "Figma",
+    "stationId": "nantes-sncf",
+    "logo": "logos/outils/figma.svg"
+  },
+  {
+    "id": "adobe-illustrator",
+    "bloc": "SIG & conception cartographique",
+    "nom": "Adobe Illustrator",
+    "stationId": "nantes-licence",
+    "logo": "logos/outils/adobe-illustrator.svg"
+  },
+  {
+    "id": "arcgis",
+    "bloc": "SIG & conception cartographique",
+    "nom": "ArcGIS",
+    "stationId": "saint-etienne-m1",
+    "logo": "logos/outils/arcgis.webp"
   },
   {
     "id": "leaflet",
@@ -37,11 +77,10 @@
     "logo": "logos/outils/geoserver.webp"
   },
   {
-    "id": "adobe-illustrator",
+    "id": "teledetection",
     "bloc": "SIG & conception cartographique",
-    "nom": "Adobe Illustrator",
-    "stationId": "nantes-licence",
-    "logo": "logos/outils/adobe-illustrator.svg"
+    "nom": "Télédétection (Sentinel-2)",
+    "stationId": "saint-etienne-m1"
   },
   {
     "id": "releves-gnss-rtk-centipede",
@@ -56,10 +95,32 @@
     "stationId": "saint-etienne-m1"
   },
   {
-    "id": "accessibilite-des-cartes",
-    "bloc": "SIG & conception cartographique",
-    "nom": "Accessibilité des cartes",
+    "id": "openstreetmap",
+    "bloc": "Bases de données & data engineering",
+    "nom": "OpenStreetMap",
+    "stationId": "tours-geovelo",
+    "techno": "OpenStreetMap",
+    "logo": "logos/outils/openstreetmap.webp"
+  },
+  {
+    "id": "pmtiles-geojson",
+    "bloc": "Bases de données & data engineering",
+    "nom": "PMTiles / GeoJSON",
+    "stationId": "nantes-sncf",
+    "techno": "PMTiles"
+  },
+  {
+    "id": "protomaps-shortbread",
+    "bloc": "Bases de données & data engineering",
+    "nom": "Schémas de tuiles (Protomaps, Shortbread)",
     "stationId": "nantes-sncf"
+  },
+  {
+    "id": "planetiler",
+    "bloc": "Bases de données & data engineering",
+    "nom": "Planetiler",
+    "stationId": "nantes-sncf",
+    "logo": "logos/outils/planetiler.webp"
   },
   {
     "id": "postgresql-postgis",
@@ -69,11 +130,10 @@
     "logo": "logos/outils/postgresql-postgis.webp"
   },
   {
-    "id": "fme",
+    "id": "gtfs",
     "bloc": "Bases de données & data engineering",
-    "nom": "FME",
-    "stationId": "saint-etienne-m1",
-    "logo": "logos/outils/fme.webp"
+    "nom": "GTFS",
+    "stationId": "nantes-sncf"
   },
   {
     "id": "gdal-ogr",
@@ -83,27 +143,24 @@
     "logo": "logos/outils/gdal-ogr.webp"
   },
   {
-    "id": "openstreetmap",
+    "id": "osmium",
     "bloc": "Bases de données & data engineering",
-    "nom": "OpenStreetMap",
-    "stationId": "tours-geovelo",
-    "techno": "OpenStreetMap",
-    "logo": "logos/outils/openstreetmap.webp"
+    "nom": "Osmium",
+    "stationId": "nantes-sncf"
   },
   {
-    "id": "planetiler",
+    "id": "martin",
     "bloc": "Bases de données & data engineering",
-    "nom": "Planetiler",
+    "nom": "Martin",
     "stationId": "nantes-sncf",
-    "techno": "Planetiler",
-    "logo": "logos/outils/planetiler.webp"
+    "logo": "logos/outils/martin.webp"
   },
   {
-    "id": "pmtiles-geojson",
+    "id": "fme",
     "bloc": "Bases de données & data engineering",
-    "nom": "PMTiles / GeoJSON",
-    "stationId": "nantes-sncf",
-    "techno": "PMTiles"
+    "nom": "FME",
+    "stationId": "saint-etienne-m1",
+    "logo": "logos/outils/fme.webp"
   },
   {
     "id": "flux-ogc-wms-wfs",
@@ -141,19 +198,19 @@
     "logo": "logos/outils/javascript-react.svg"
   },
   {
+    "id": "html-css",
+    "bloc": "Développement & scripting",
+    "nom": "HTML/CSS",
+    "stationId": "nantes-sncf",
+    "logo": "logos/outils/html-css.svg"
+  },
+  {
     "id": "react",
     "bloc": "Développement & scripting",
     "nom": "React",
     "stationId": "nantes-sncf",
     "techno": "React",
     "logo": "logos/outils/react.webp"
-  },
-  {
-    "id": "html-css",
-    "bloc": "Développement & scripting",
-    "nom": "HTML/CSS",
-    "stationId": "nantes-sncf",
-    "logo": "logos/outils/html-css.svg"
   },
   {
     "id": "bash",
@@ -163,23 +220,17 @@
     "logo": "logos/outils/bash.svg"
   },
   {
-    "id": "gestion-de-projet-sig",
+    "id": "git-gitlab-ci",
     "bloc": "Outils & infrastructure",
-    "nom": "Gestion de projet SIG",
-    "stationId": "lyon-m2"
+    "nom": "Git / GitLab CI",
+    "stationId": "nantes-sncf",
+    "logo": "logos/outils/git-gitlab-ci.webp"
   },
   {
     "id": "methodes-agiles",
     "bloc": "Outils & infrastructure",
     "nom": "Méthodes agiles",
     "stationId": "nantes-sncf"
-  },
-  {
-    "id": "git-gitlab-ci",
-    "bloc": "Outils & infrastructure",
-    "nom": "Git / GitLab CI",
-    "stationId": "nantes-sncf",
-    "logo": "logos/outils/git-gitlab-ci.webp"
   },
   {
     "id": "docker",
@@ -196,10 +247,40 @@
     "logo": "logos/outils/linux-cli.webp"
   },
   {
+    "id": "gestion-de-projet-sig",
+    "bloc": "Outils & infrastructure",
+    "nom": "Gestion de projet SIG",
+    "stationId": "lyon-m2"
+  },
+  {
     "id": "motis-routing",
     "bloc": "Outils & infrastructure",
     "nom": "MOTIS (notions)",
     "stationId": "nantes-sncf",
     "logo": "logos/outils/motis-routing.svg"
+  },
+  {
+    "id": "concertation-osm",
+    "bloc": "Savoir-faire",
+    "nom": "Concerter un import avec la communauté OSM",
+    "stationId": "nantes-sncf"
+  },
+  {
+    "id": "charte-vers-style",
+    "bloc": "Savoir-faire",
+    "nom": "Traduire la charte d'un designer en style de carte",
+    "stationId": "nantes-sncf"
+  },
+  {
+    "id": "recette-client",
+    "bloc": "Savoir-faire",
+    "nom": "Faire valider une carte par un client (planches de recette)",
+    "stationId": "nantes-sncf"
+  },
+  {
+    "id": "prise-de-parole",
+    "bloc": "Savoir-faire",
+    "nom": "Présenter en public (State of the Map, VivaTech)",
+    "stationId": "nantes-sncf"
   }
 ]

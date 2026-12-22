@@ -33,7 +33,7 @@ describe('Grille des compétences', () => {
   });
 
   it('chaque outil a un logo ou, à défaut, un pictogramme au trait (sauf choix éditorial : carte sans visuel)', () => {
-    const SANS_VISUEL = ['releves-gnss-rtk-centipede'];
+    const SANS_VISUEL: string[] = [];
     const sans = savoirs
       .filter((s) => !s.logo && !PICTOS_COMPETENCES[s.id] && !SANS_VISUEL.includes(s.id))
       .map((s) => s.id);

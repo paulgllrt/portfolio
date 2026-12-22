@@ -1,4 +1,5 @@
 import { etapeParcours, type EtapeParcours, type StationCv } from '../content';
+import { Carrousel } from './Carrousel';
 import './DetailEtapes.css';
 
 function IconeExterne() {
@@ -14,17 +15,42 @@ function IconeExterne() {
   );
 }
 
+function LienExterne({ libelle, url }: { libelle: string; url: string }) {
+  return (
+    <a href={url} target="_blank" rel="noopener noreferrer">
+      {libelle}
+      <IconeExterne />
+      <span className="visually-hidden"> (nouvel onglet)</span>
+    </a>
+  );
+}
+
 function Etape({ etape, titre }: { etape: EtapeParcours; titre?: string }) {
+  const projets = etape.projets ?? [];
   return (
     <div className="detail-etapes__etape">
-      {titre && <h3 className="detail-etapes__etape-titre">{titre}</h3>}
-      <p className="detail-etapes__texte">{etape.texte}</p>
-      <h4 className="detail-etapes__sous-titre">Ce que j’y ai appris</h4>
-      <ul className="detail-etapes__appris">
-        {etape.appris.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
+      <div className="detail-etapes__corps">
+        {titre && <h3 className="detail-etapes__etape-titre">{titre}</h3>}
+        <p className="detail-etapes__texte">{etape.texte}</p>
+        <h4 className="detail-etapes__sous-titre">Ce que j’y ai appris</h4>
+        <ul className="detail-etapes__appris">
+          {etape.appris.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+        {projets.length > 0 && (
+          <>
+            <h4 className="detail-etapes__sous-titre">Projets</h4>
+            <ul className="detail-etapes__projets">
+              {projets.map((projet) => (
+                <li key={projet.url}>
+                  <LienExterne {...projet} />
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
     </div>
   );
 }
@@ -40,28 +66,40 @@ export function DetailEtapes({ station }: { station: StationCv }) {
   });
   if (etapes.length === 0) return null;
   const liens = station.liensExternes ?? [];
+  const cartes = etapes.flatMap(({ etape }) => etape.cartes ?? []);
 
   return (
-    <div className="detail-etapes">
-      {etapes.map(({ etape, titre }) => (
-        <Etape
-          key={etape.id}
-          etape={etape}
-          titre={titre ?? (ids.length > 1 ? etape.libelleCourt : undefined)}
-        />
-      ))}
-      {liens.length > 0 && (
-        <ul className="detail-etapes__liens" aria-label={`Liens : ${station.titre}`}>
-          {liens.map((lien) => (
-            <li key={lien.url}>
-              <a href={lien.url} target="_blank" rel="noopener noreferrer">
-                {lien.libelle}
-                <IconeExterne />
-                <span className="visually-hidden"> (nouvel onglet)</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+    <div className={`detail-etapes${cartes.length > 0 ? ' detail-etapes--cartes' : ''}`}>
+      <div className="detail-etapes__colonne">
+        {etapes.map(({ etape, titre }) => (
+          <Etape
+            key={etape.id}
+            etape={etape}
+            titre={titre ?? (ids.length > 1 ? etape.libelleCourt : undefined)}
+          />
+        ))}
+        {liens.length > 0 && (
+          <ul className="detail-etapes__liens" aria-label={`Liens : ${station.titre}`}>
+            {liens.map((lien) => (
+              <li key={lien.url}>
+                <LienExterne {...lien} />
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+      {cartes.length > 0 && (
+        <aside className="detail-etapes__cartes" aria-label={`Cartes : ${station.titre}`}>
+          <Carrousel
+            titre={`Cartes : ${station.titre}`}
+            images={cartes.map((c) => c.src)}
+            alts={cartes.map((c) => c.legende)}
+            imageClassName="detail-etapes__image"
+            fleches
+            compact
+            legende={(i) => <p className="detail-etapes__legende">{cartes[i]?.legende}</p>}
+          />
+        </aside>
       )}
     </div>
   );

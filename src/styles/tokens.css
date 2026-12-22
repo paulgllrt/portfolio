@@ -17,6 +17,10 @@
 
   /* Dérivés */
   --c-cv: var(--line); /* gris */
+  /* Comptes OpenStreetMap (page /realisations/osm) : palette vérifiée daltonisme, clair et sombre. */
+  --c-osm-geovelo: #1fae6e;
+  --c-osm-sncf: #3e7cff;
+  --c-osm-perso: #f1d432;
   --station: #ffffff; /* intérieur des pastilles de station */
   /* Couleurs de ligne utilisées pour du texte : contraste ≥ 4,5:1 sur --paper et --sheet. */
   --c-parcours-texte: #cc342b;

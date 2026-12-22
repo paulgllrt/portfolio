@@ -1,0 +1,32 @@
+.sous-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+  margin-top: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.sous-nav__lien {
+  margin-bottom: -1px;
+  padding: 0.5rem 0;
+  border-bottom: 3px solid transparent;
+  font-family: var(--f-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.sous-nav__lien:hover {
+  color: var(--ink);
+}
+
+.sous-nav__lien--actif {
+  border-bottom-color: var(--rubrique);
+  color: var(--ink);
+}
+
+.sous-nav__lien:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}

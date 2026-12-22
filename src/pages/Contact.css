@@ -7,10 +7,12 @@
 @media (min-width: 62.5rem) {
   .contact {
     grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto 1fr;
+    row-gap: 2.5rem;
     grid-template-areas:
       'ecrire cv'
-      'liens cv';
+      'liens cv'
+      'carte cv';
     column-gap: 4rem;
     align-items: start;
   }
@@ -26,6 +28,10 @@
   .contact__bloc--liens {
     grid-area: liens;
   }
+
+  .contact__bloc--carte {
+    grid-area: carte;
+  }
 }
 
 .contact__bloc {
@@ -36,12 +42,10 @@
   margin-bottom: 0.75rem;
   padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--ink);
-  font-family: var(--f-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
+  font-family: var(--f-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
 }
 
 .contact__intro {
@@ -159,4 +163,20 @@
   .contact__liens a {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.contact__dispo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+.contact__point {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c-savoirs);
 }

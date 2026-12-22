@@ -11,15 +11,15 @@
           "id": "sncf",
           "titre": "SNCF Connect & Tech",
           "sousTitre": "Géomaticien · Nantes",
-          "periode": "stage M2 mars–sept. 2025, puis CDD depuis oct. 2025",
+          "periode": "stage M2 mars–sept. 2025, puis CDD oct. 2025 – déc. 2026",
           "lieu": "Nantes",
           "parcoursId": "nantes-sncf",
           "points": [
-            "Cartographie : fonds de carte vectoriels souverains (Shortbread, Protomaps, OpenMapTiles), en production sur 300 TGV InOui, avec les Product Designers.",
-            "Data & Open Source : plus de 2 700 objets intégrés dans OSM (Python, R), contrôle qualité automatisé.",
-            "Référent OSM et rayonnement : formation et présentations techniques, intervention à State of the Map (« Style-as-Code »), cartographie indoor (Planetiler)."
+            "Fonds de carte : styles MapLibre sur mesure pour les clients du groupe, dont la carte du Wi-Fi à bord de 300 TGV InOui.",
+            "OpenStreetMap : plus de 2 700 gares enrichies (Python, R), en concertation avec la communauté ; point de contact OSM de l'équipe.",
+            "Indoor et outils : cartographie indoor des gares (Planetiler), outil interne de styles présenté à State of the Map 2026."
           ],
-          "periodes": ["oct. 2025 – auj. · CDD", "mars – sept. 2025 · Stage M2"]
+          "periodes": ["oct. 2025 – déc. 2026 · CDD", "mars – sept. 2025 · Stage M2"]
         },
         {
           "id": "geovelo",
@@ -29,8 +29,8 @@
           "lieu": "Tours",
           "parcoursId": "tours-geovelo",
           "points": [
-            "Gestion du référentiel cyclable : structuration et qualification de données spatiales complexes sous JOSM / OpenStreetMap.",
-            "Automatisation du reporting client : scripts Python/QGIS pour générer des analyses statistiques et des indicateurs de performance territoriaux."
+            "Référentiel cyclable : numérisation d'aménagements vélo dans OpenStreetMap sous JOSM, au standard BNAC.",
+            "Rapports clients : graphiques générés en Python et intégrés à l'atlas QGIS envoyé aux collectivités."
           ],
           "periodes": ["mars – juil. 2024 · Stage"]
         }
@@ -59,14 +59,6 @@
             {
               "libelle": "Site du master",
               "url": "https://mastergeonum.org"
-            },
-            {
-              "libelle": "Programme M1 (PDF)",
-              "url": "https://mastergeonum.org/wp-content/uploads/2024/09/contenuscoursm1_prov2024-2025.pdf"
-            },
-            {
-              "libelle": "Programme M2 (PDF)",
-              "url": "https://mastergeonum.org/wp-content/uploads/2025/09/maquetteenseignements_m2geonum2025_26.pdf"
             }
           ]
         },
@@ -95,16 +87,16 @@
           "id": "sig",
           "titre": "SIG & conception cartographique",
           "points": [
-            "QGIS, ArcGIS, MapLibre GL JS, GeoServer, Leaflet, Adobe Illustrator",
-            "Relevés GNSS / RTK (Centipede), photogrammétrie, accessibilité des cartes"
+            "QGIS, ArcGIS, JOSM, MapLibre GL JS, Maputnik, GeoServer, Leaflet, Adobe Illustrator, Figma",
+            "Sémiologie graphique, relevés GNSS / RTK (Centipede), photogrammétrie, télédétection, accessibilité des cartes"
           ]
         },
         {
           "id": "bdd",
           "titre": "Bases de données & data engineering",
           "points": [
-            "PostgreSQL / PostGIS, FME, GDAL/OGR, OpenStreetMap, Planetiler",
-            "PMTiles / GeoJSON, flux OGC (WMS/WFS)"
+            "PostgreSQL / PostGIS, FME, GDAL/OGR, OpenStreetMap, Planetiler, Osmium, Martin",
+            "PMTiles / GeoJSON, schémas Protomaps et Shortbread, GTFS, flux OGC (WMS/WFS)"
           ]
         },
         {
@@ -130,7 +122,13 @@
         {
           "id": "endurance",
           "titre": "Sports d’endurance",
-          "sousTitre": "triathlon, course à pied et vélo"
+          "sousTitre": "triathlon, course à pied et vélo",
+          "liens": [
+            {
+              "texte": "J06 · La carte du Tour Vintage",
+              "chemin": "/cartes?carte=2026-j06"
+            }
+          ]
         },
         {
           "id": "ecologie",
@@ -153,10 +151,6 @@
             {
               "texte": "J25 · Le Mont Blanc en profils empilés",
               "chemin": "/cartes?carte=2026-j25"
-            },
-            {
-              "texte": "J06 · La carte du Tour Vintage",
-              "chemin": "/cartes?carte=2026-j06"
             }
           ]
         }

@@ -23,6 +23,14 @@ npm run dev            # http://localhost:5173/portfolio/
 | `npm run audit:publication` | recherche de téléphones, secrets, chemins locaux et métadonnées (voir [docs/audit-securite.md](docs/audit-securite.md)) |
 | `npm run format`            | Prettier (écriture) ; `format:check` pour vérifier                                                                      |
 
+Contributions OpenStreetMap (page `/#/osm`) : les données sont figées dans `src/content/osm.json`. Pour les mettre à jour (Python 3, bibliothèque standard, environ une requête par seconde vers l'API OSM) :
+
+```sh
+python3 scripts/osm-contributions.py
+```
+
+Les comptes, leur contexte et leur couleur (variables `--c-osm-…` de `tokens.css`) sont listés en tête du script.
+
 ## Structure
 
 ```text
@@ -32,7 +40,7 @@ src/pages/     pages routées (HashRouter)
 src/map/       hook useMap, fond de carte, couches MapLibre
 src/styles/    tokens CSS, base, polices auto-hébergées
 public/        images, CV, glyphes de carte, logos
-scripts/       taille du bundle, audit avant publication
+scripts/       taille du bundle, audit avant publication, données OSM
 ```
 
 ## Tests
@@ -54,12 +62,13 @@ Tous les textes sont dans [`src/content/`](src/content/). Les types sont dans [`
 | `cv.json`           | CV en plan de réseau : lignes (couleur = token CSS) et stations ; `parcoursId` ajoute « Voir sur la carte »     |
 | `cartes.json`       | cartes du 30 Day Map Challenge (grille), images dans `public/cartes/`                                           |
 | `savoirs.json`      | savoirs par bloc ; `stationId` = étape de `parcours.json` où le savoir a été acquis                             |
+| `osm.json`          | contributions OpenStreetMap, **généré** par `scripts/osm-contributions.py` (ne pas modifier à la main)          |
 
 Les valeurs marquées « EXEMPLE » sont à remplacer. Logos : champ optionnel `logo` (chemin sous `public/`, ex. `logos/geovelo.svg`) dans `parcours.json` (structures) et `savoirs.json` (outils sans icône Simple Icons ; sans logo, l'outil va dans la ligne « Aussi : … »). `liens.osm` vide dans `site.json` : le lien est masqué.
 
 Dans les textes longs (sections des réalisations, intros), une ligne vide sépare deux paragraphes et `[libellé](/chemin)` ou `[libellé](https://…)` crée un lien (toute autre cible est ignorée).
 
-Section ouverte sur l'accueil : `/#/?ligne=experience` (`formation`, `competences`, `interets`). `/cv` et `/savoirs` redirigent vers l'accueil. Filtre des réalisations : `/#/realisations?techno=Python` ; cartes : `/#/cartes?annee=2024`.
+Section ouverte sur l'accueil : `/#/?ligne=experience` (`formation`, `competences`, `interets`). `/cv` et `/savoirs` redirigent vers l'accueil. Filtre des réalisations : `/#/realisations?techno=Python` ; cartes : `/#/cartes?annee=2024` ; contributions OSM d'un seul compte : `/#/osm?compte=Paul_geovelo`.
 
 Couleurs et polices : [`src/styles/tokens.css`](src/styles/tokens.css). Règles du projet : [`.github/copilot-instructions.md`](.github/copilot-instructions.md).
 

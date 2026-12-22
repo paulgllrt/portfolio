@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Carrousel } from './Carrousel';
 import {
@@ -14,16 +14,6 @@ import './ExperienceList.css';
 
 /** Hauteur d'affichage des logos de structure (px). */
 const LOGO_HAUTEUR = 40;
-
-interface Diapo {
-  image: string;
-  titre: string;
-  legende: string;
-  to: string;
-  lien: string;
-  /** Largeur / hauteur de l'image. */
-  ratio: number;
-}
 
 /** Met en gras l'intitulé qui précède le premier « : » s'il est court. */
 function enGras(item: string) {
@@ -85,29 +75,12 @@ function Entree({ station }: { station: StationCv }) {
 
 function EntreeEtape({ station, etape }: { station: StationCv; etape: EtapeParcours }) {
   const titreId = `experience-${station.id}`;
-  // Une réalisation par image : seules celles qui ont une capture entrent dans le diaporama.
-  const diapos: Diapo[] = [
-    ...realisations
-      .filter((r) => r.structure === etape.structure && r.captures.length > 0)
-      .map((r) => ({
-        image: r.captures[0]?.src ?? '',
-        titre: r.titre,
-        legende: r.titre,
-        to: `/realisations/${r.slug}`,
-        lien: 'Voir la réalisation',
-        ratio: 16 / 10,
-      })),
-  ];
-
-  // Le cadre garde la hauteur du ratio le plus haut : pas de saut entre deux images.
-  const ratioCadre = Math.min(...diapos.map((d) => d.ratio));
-
-  const visuels = realisationsPubliees ? [] : (etape.visuels ?? []);
+  const visuels = etape.visuels ?? [];
   const [survol, setSurvol] = useState<number | null>(null);
   const [fixee, setFixee] = useState<number | null>(null);
   const actif = survol ?? fixee;
   const affiches = actif === null ? visuels : visuels.filter((v) => v.puce === actif);
-  const diaporamaVisible = realisationsPubliees ? diapos.length > 0 : visuels.length > 0;
+  const diaporamaVisible = visuels.length > 0;
 
   return (
     <li>
@@ -163,28 +136,6 @@ function EntreeEtape({ station, etape }: { station: StationCv; etape: EtapeParco
             </div>
           )}
         </div>
-        {realisationsPubliees && diapos.length > 0 && (
-          <aside
-            className="experience__diaporama"
-            aria-label={`Réalisations : ${etape.structure}`}
-            style={{ '--ratio': ratioCadre } as CSSProperties}
-          >
-            <Carrousel
-              titre={`Réalisations : ${etape.structure}`}
-              images={diapos.map((d) => d.image)}
-              alts={diapos.map((d) => d.titre)}
-              imageClassName="experience__capture"
-              fleches
-              compact
-              legende={(i) => (
-                <p className="experience__legende">
-                  <span>{diapos[i]?.legende}</span>
-                  <Link to={diapos[i]?.to ?? '/'}>{diapos[i]?.lien}</Link>
-                </p>
-              )}
-            />
-          </aside>
-        )}
         {visuels.length > 0 && (
           <aside
             className="experience__diaporama experience__visuels"

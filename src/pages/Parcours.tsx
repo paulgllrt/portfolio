@@ -61,7 +61,7 @@ export function Parcours() {
       >
         <div className="parcours__intro">
           <div className="parcours__texte">
-            <p className="parcours__signature">{site.intro}</p>
+            {site.intro && <p className="parcours__signature">{site.intro}</p>}
             <p className="parcours__accroche">{site.accroche}</p>
             <p className="parcours__actions">
               <Link

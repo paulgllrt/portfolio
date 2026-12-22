@@ -1,5 +1,5 @@
 import { useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { site } from '../content';
 import { RUBRIQUES } from './rubriques';
 import './Header.css';
@@ -8,6 +8,12 @@ const NAV_ID = 'navigation-principale';
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const { pathname, search } = useLocation();
+  /** Une sous-rubrique est active si son chemin, et sa requête s'il en a une, correspondent. */
+  const estActive = (path: string) => {
+    const [chemin, requete] = path.split('?');
+    return pathname === chemin && (!requete || new URLSearchParams(search).toString() === requete);
+  };
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   const close = () => setOpen(false);
@@ -57,8 +63,14 @@ export function Header() {
             {RUBRIQUES.map((rubrique) => (
               <li
                 key={rubrique.id}
-                className="site-nav__item"
-                style={{ '--rubrique': `var(${rubrique.couleur})` } as CSSProperties}
+                className={['site-nav__item', rubrique.sousRubriques && 'site-nav__item--branche']
+                  .filter(Boolean)
+                  .join(' ')}
+                style={
+                  {
+                    '--rubrique': `var(${rubrique.couleur})`,
+                  } as CSSProperties
+                }
               >
                 <NavLink
                   to={rubrique.path}
@@ -72,6 +84,35 @@ export function Header() {
                   />
                   {rubrique.label}
                 </NavLink>
+                {rubrique.sousRubriques && (
+                  <ul
+                    className={`site-nav__branche${
+                      rubrique.sousRubriques.some((sous) => sous.couleur)
+                        ? ' site-nav__branche--lignes'
+                        : ''
+                    }`}
+                    aria-label={rubrique.label}
+                  >
+                    {rubrique.sousRubriques.map((sous) => (
+                      <li key={sous.path}>
+                        <Link
+                          to={sous.path}
+                          className="site-nav__sous-lien"
+                          aria-current={estActive(sous.path) ? 'page' : undefined}
+                          style={
+                            sous.couleur
+                              ? ({ '--station-c': `var(${sous.couleur})` } as CSSProperties)
+                              : undefined
+                          }
+                          onClick={close}
+                        >
+                          <span className="site-nav__station" aria-hidden="true" />
+                          {sous.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>

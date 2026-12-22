@@ -28,12 +28,28 @@
     "lng": 4.3925664,
     "lat": 45.4261167,
     "zoom": 11,
-    "texte": "Une maîtrise outillée des SIG : mesurer, projeter et traiter l'image du territoire, du relevé GNSS aux services web OGC.",
+    "texte": "Mémoire de stage : « Numérisation des données cyclables », chez Geovelo à Tours.",
     "appris": [
-      "Géomatique : information spatiale, analyse spatiale, cartographie et sémiologie",
+      "Géomatique : analyse spatiale, cartographie et sémiologie graphique",
       "Informatique : algorithmique, bases de données relationnelles, PostGIS",
-      "Pratique : topographie et projections, ArcGIS, FME",
-      "Méthodes et usages : analyse raster, télédétection, Géoweb, gestion de projet"
+      "Terrain et outils : topographie, projections, ArcGIS, FME",
+      "Image et web : analyse raster, télédétection, services web OGC"
+    ],
+    "projets": [
+      {
+        "libelle": "Naviguer à travers la mappemonde d'Oronce Fine : StoryMap sur une carte ancienne de la BnF (projet de fin d'année)",
+        "url": "https://storymaps.arcgis.com/stories/733bc19563814246803c7540c2953250"
+      }
+    ],
+    "cartes": [
+      {
+        "src": "formation/guyanes-deforestation.webp",
+        "legende": "Le plateau des Guyanes : ressources, zones protégées et déforestation."
+      },
+      {
+        "src": "formation/lyon-teledetection.webp",
+        "legende": "Métropole de Lyon : classification d'une image Sentinel-2 et températures de surface."
+      }
     ]
   },
   {
@@ -46,7 +62,7 @@
     "lng": 0.6889268,
     "lat": 47.3900474,
     "zoom": 11,
-    "texte": "Le référentiel cyclable d'une application utilisée au quotidien : de la donnée OSM brute à des indicateurs pour les clients.",
+    "texte": "Geovelo calcule ses itinéraires vélo sur OpenStreetMap. J'ai travaillé sur la qualité de ces données et sur les rapports envoyés aux collectivités clientes.",
     "appris": [
       "Structurer et qualifier des données OSM complexes sous JOSM",
       "Automatiser un reporting client avec Python et QGIS",
@@ -88,12 +104,23 @@
     "lng": 4.9175834,
     "lat": 45.7206314,
     "zoom": 11,
-    "texte": "Une géomatique intégrée et automatisable : Python et SQL au service de chaînes de traitement reproductibles.",
+    "texte": "Mémoire de stage : « Construire une alternative souveraine à Google Maps », chez SNCF Connect & Tech.",
     "appris": [
-      "Données : modélisation, SGBD spatiaux, qualité et stratégie de gestion",
-      "Méthodes : géostatistique, cartographie dynamique et geodataviz, SIG 3D et réalité virtuelle",
-      "Programmation : langages du Géoweb, développement web et WebMapping",
-      "Projets : projet géonumérique, stage et portefeuille de compétences"
+      "Données : modélisation, bases de données spatiales, qualité et gestion de la donnée",
+      "Analyse : géostatistique, cartographie dynamique et dataviz, SIG 3D et réalité virtuelle",
+      "Web : développement web et cartographie en ligne"
+    ],
+    "projets": [
+      {
+        "libelle": "Batiscan : suivre l'évolution du bâti de la Part-Dieu à partir d'orthophotos, pour ERASME (Grand Lyon) et ExoDev",
+        "url": "https://batiscan.onrender.com/"
+      }
+    ],
+    "cartes": [
+      {
+        "src": "formation/lyon-equipements-sportifs.webp",
+        "legende": "Lyon en 2032 : diversité et accessibilité des équipements sportifs autour des logements."
+      }
     ]
   },
   {
@@ -101,8 +128,8 @@
     "lieu": "Nantes",
     "structure": "SNCF Connect & Tech",
     "libelleCourt": "SNCF",
-    "role": "Géomaticien, ingénieur carto web",
-    "periode": "stage M2 mars–sept. 2025, puis CDD depuis oct. 2025",
+    "role": "Géomaticien – cartographie web et OpenStreetMap",
+    "periode": "stage M2 mars–sept. 2025, puis CDD oct. 2025 – déc. 2026",
     "lng": -1.5536,
     "lat": 47.2184,
     "zoom": 11,
@@ -120,12 +147,12 @@
     "logoHauteur": 677,
     "logoSombre": "logos/sncf-connect-dark.png",
     "fait": [
-      "Styles de cartes vectoriels : je les conçois sur mesure, de la maquette du designer jusqu'aux filtres sur la donnée OSM, en production chez des clients externes",
+      "Styles de cartes vectoriels : conçus sur mesure, de la maquette du designer jusqu'aux filtres sur la donnée OSM, en production chez des clients du groupe",
       "Cartographie embarquée : refonte du fond de carte affiché à bord des 300 TGV InOui, avec les Product Designers",
-      "Plus de 2 700 objets intégrés dans OpenStreetMap : à partir de référentiels hétérogènes (Python, R), avec un script automatisé d'enrichissement, en concertation avec la communauté",
-      "Cartographie indoor : conception d'un schéma de données à partir de Planetiler et réalisation d'un style indoor, preuve de concept en production",
-      "R&D : étude du routing multimodal MOTIS et de son implantation ; essai d'automatisation de fonds de plan de réseau schématiques (LOOM)",
-      "Accessibilité : styles conformes (RGAA, daltonisme, dyslexie) et chartes métiers ; référent métier pour les équipes et les clients",
+      "Plus de 2 700 gares enrichies dans OpenStreetMap : à partir de référentiels hétérogènes (Python, R), avec un script d'import semi-automatique, en concertation avec la communauté",
+      "Cartographie indoor : conception d'un schéma de données Planetiler et de styles clair et sombre, du POC à la mise en production",
+      "Explorations : POC de plans de réseau schématiques générés depuis des GTFS (LOOM) ; prise en main du calculateur d'itinéraires MOTIS",
+      "Accessibilité : variantes de styles pour le daltonisme et la dyslexie, dans le respect des chartes des clients",
       "Rayonnement : pitch du produit à VivaTech ; intervenant à State of the Map (conférence mondiale), sur le « Style as Code »"
     ],
     "visuels": [

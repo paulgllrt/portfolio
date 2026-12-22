@@ -1,0 +1,15 @@
+.contact-carte {
+  margin: 0;
+}
+
+.contact-carte__canvas {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.contact-carte__legende {
+  padding-top: 0.5rem;
+  font-size: 1.0625rem;
+}

@@ -4,7 +4,7 @@ import { texteBrut } from '../components/documentMeta';
 import { PageTitle } from '../components/PageTitle';
 import { RealisationsTable } from '../components/RealisationsTable';
 import { RichText } from '../components/RichText';
-import { FilterButtons } from '../components/FilterButtons';
+import { SousNavRealisations } from '../components/SousNavRealisations';
 import { realisations, site } from '../content';
 import './Realisations.css';
 
@@ -35,11 +35,11 @@ export function Realisations() {
     if (struct) params.structure = struct;
     setSearchParams(params, { replace: true });
   };
-  const onChange = (techno: string | null) => maj(techno, structure);
 
   return (
     <>
       <PageTitle rubrique="realisations" description={texteBrut(site.intros.realisations)}>
+        <SousNavRealisations />
         <div className="realisations__intro">
           <RichText text={site.intros.realisations} />
         </div>
@@ -54,18 +54,14 @@ export function Realisations() {
         </p>
       )}
 
-      <FilterButtons
-        label="Filtrer par outil"
-        libelleTout="Tout"
-        total={portee.length}
-        options={technos.map((t) => ({ valeur: t.nom, libelle: t.nom, total: t.total }))}
-        active={active}
-        onChange={onChange}
-      />
-      <p className="realisations__compte" aria-live="polite">
-        {visibles.length} {visibles.length > 1 ? 'réalisations' : 'réalisation'}
-        {active && ` avec ${active}`}
-      </p>
+      {active && (
+        <p className="realisations__structure">
+          Outil : {active}{' '}
+          <button type="button" onClick={() => maj(null, structure)}>
+            Retirer ce filtre
+          </button>
+        </p>
+      )}
 
       {aLaUne && <FeaturedRealisation realisation={aLaUne} />}
 

@@ -13,6 +13,7 @@ const Realisations = page(() => import('./pages/Realisations'), 'Realisations');
 const Realisation = page(() => import('./pages/Realisation'), 'Realisation');
 const Cartes = page(() => import('./pages/Cartes'), 'Cartes');
 const Contact = page(() => import('./pages/Contact'), 'Contact');
+const Osm = page(() => import('./pages/Osm'), 'Osm');
 
 export function App() {
   return (
@@ -25,6 +26,10 @@ export function App() {
             element={realisationsPubliees ? <Realisations /> : <Navigate to="/" replace />}
           />
           <Route
+            path="realisations/osm"
+            element={realisationsPubliees ? <Osm /> : <Navigate to="/" replace />}
+          />
+          <Route
             path="realisations/:slug"
             element={realisationsPubliees ? <Realisation /> : <Navigate to="/" replace />}
           />
@@ -33,6 +38,7 @@ export function App() {
           <Route path="savoirs" element={<Navigate to="/" replace />} />
           <Route path="cv" element={<Navigate to="/" replace />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="osm" element={<Navigate to="/realisations/osm" replace />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

@@ -27,6 +27,10 @@ export interface Site {
   signature: string;
   /** Statut de recherche court, affiché dans l'en-tête après la signature. */
   statutCourt: string;
+  /** Page Contact : disponibilité, sous l'adresse email. */
+  disponibilite: string;
+  /** Page Contact : légende de la carte de localisation. */
+  localisation: string;
   accroche: string;
   /** Ancienne accroche, conservée en données et non affichée. */
   accroche_precedente?: string;
@@ -51,7 +55,37 @@ export interface Site {
     realisations: string;
     contact: string;
     cartes: string;
+    /** Page `/osm` : titre et texte d'introduction. */
+    osm: { titre: string; texte: string };
   };
+}
+
+/** Compte OpenStreetMap, tel qu'écrit par scripts/osm-contributions.py. */
+export interface OsmCompte {
+  pseudo: string;
+  contexte: string;
+  /** Variable CSS de la couleur du compte (`--c-osm-…`). */
+  couleur: string;
+  /** URL du profil sur openstreetmap.org. */
+  profil: string;
+  /** Dates AAAA-MM-JJ du premier et du dernier changeset (null si aucun). */
+  premier: string | null;
+  dernier: string | null;
+  changesets: number;
+  modifications: number;
+  /** Nom de l'éditeur → nombre de changesets. */
+  editeurs: Record<string, number>;
+}
+
+/** Contenu de src/content/osm.json (données figées, régénérées par le script). */
+export interface OsmDonnees {
+  /** Date de génération AAAA-MM-JJ. */
+  genere: string;
+  comptes: OsmCompte[];
+  /** « AAAA-MM-JJ » → pseudo → modifications ce jour-là. */
+  jours: Record<string, Record<string, number>>;
+  /** [lat, lon, modifications, index du compte] ; sans les changesets à très grande emprise. */
+  points: [number, number, number, number][];
 }
 
 export interface VisuelEtape {
@@ -88,6 +122,21 @@ export interface EtapeParcours {
   fait?: string[];
   /** Images liées aux puces de `fait` (survol ou focus d'une puce). */
   visuels?: VisuelEtape[];
+  /** Cartes produites pendant cette étape (formation), affichées à droite du détail. */
+  cartes?: CarteEtape[];
+  /** Liens vers des projets menés pendant cette étape (formation). */
+  projets?: LienProjet[];
+}
+
+export interface CarteEtape {
+  /** Chemin relatif à `public/`. */
+  src: string;
+  legende: string;
+}
+
+export interface LienProjet {
+  libelle: string;
+  url: string;
 }
 
 export interface Capture {

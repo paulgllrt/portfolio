@@ -1,0 +1,29 @@
+.osm-carte {
+  margin: 0;
+}
+
+.osm-carte__canvas {
+  width: 100%;
+  aspect-ratio: 1;
+  max-height: 26rem;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.osm-carte__legende {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding-top: 0.375rem;
+  font-family: var(--f-mono);
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+
+@media (min-width: 68rem) {
+  .osm-carte__canvas {
+    aspect-ratio: 4 / 5;
+    max-height: none;
+  }
+}

@@ -1,9 +1,11 @@
+import { Link } from 'react-router-dom';
 import { assetUrl } from '../components/assetUrl';
+import { ContactCarte } from '../components/ContactCarte';
 import { CopyEmail } from '../components/CopyEmail';
 import { texteBrut } from '../components/documentMeta';
 import { PageTitle } from '../components/PageTitle';
 import { RichText } from '../components/RichText';
-import { cv, site } from '../content';
+import { cv, realisationsPubliees, site } from '../content';
 import './Contact.css';
 
 /** Dernier segment du chemin de l'URL, soit l'identifiant du profil. */
@@ -37,6 +39,10 @@ export function Contact() {
             <RichText text={site.intros.contact} />
           </div>
           <CopyEmail email={site.email} />
+          <p className="contact__dispo">
+            <span className="contact__point" aria-hidden="true" />
+            {site.disponibilite}
+          </p>
         </section>
 
         <section className="contact__bloc contact__bloc--cv" aria-labelledby="contact-cv">
@@ -83,7 +89,22 @@ export function Contact() {
                 </a>
               </li>
             ))}
+            {realisationsPubliees && (
+              <li>
+                <Link to="/realisations/osm">
+                  <span className="contact__lien-nom">OpenStreetMap</span>
+                  <span className="contact__lien-profil">mes contributions, 3 comptes</span>
+                </Link>
+              </li>
+            )}
           </ul>
+        </section>
+
+        <section className="contact__bloc contact__bloc--carte" aria-labelledby="contact-carte">
+          <h2 id="contact-carte" className="contact__sous-titre">
+            Localisation
+          </h2>
+          <ContactCarte legende={site.localisation} />
         </section>
       </div>
     </>

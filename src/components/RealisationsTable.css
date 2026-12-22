@@ -7,12 +7,10 @@
 .realisations-table th {
   padding: 0.5rem 1rem 0.5rem 0;
   border-bottom: 1px solid var(--rule);
-  font-family: var(--f-mono);
-  font-size: 0.75rem;
+  font-family: var(--f-body);
+  font-size: 0.875rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
   text-align: left;
-  text-transform: uppercase;
   color: var(--muted);
 }
 

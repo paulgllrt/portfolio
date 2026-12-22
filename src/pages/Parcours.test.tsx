@@ -100,16 +100,17 @@ describe('Parcours (plan de réseau)', () => {
   });
 
   it.runIf(realisationsPubliees)(
-    'affiche un diaporama des réalisations pour SNCF Connect & Tech',
+    'garde les captures des puces et ajoute un lien vers les réalisations de SNCF Connect & Tech',
     () => {
       rendre();
-      const diaporama = screen.getByRole('complementary', {
-        name: 'Réalisations : SNCF Connect & Tech',
-      });
-      const lien = () => within(diaporama).getByRole('link', { name: 'Voir la réalisation' });
-      expect(lien()).toHaveAttribute('href', '/realisations/fonds-de-carte-tgv-inoui');
-      fireEvent.click(within(diaporama).getByRole('button', { name: /Image suivante/ }));
-      expect(lien()).toHaveAttribute('href', '/realisations/base-unifiee-gares');
+      expect(
+        screen.getByRole('complementary', { name: 'Images : SNCF Connect & Tech' }),
+      ).toBeInTheDocument();
+      expect(
+        screen
+          .getAllByRole('link', { name: 'Voir les réalisations' })
+          .map((l) => l.getAttribute('href')),
+      ).toContain(`/realisations?structure=${encodeURIComponent('SNCF Connect & Tech')}`);
     },
   );
 

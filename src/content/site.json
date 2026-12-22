@@ -2,8 +2,8 @@
   "nom": "Paul Goullencourt",
   "titre": "Géomaticien · données spatiales, automatisation & cartographie",
   "signature": "Géomaticien · Nantes",
-  "accroche": "Je construis des cartes, des données et des outils géographiques utiles, pour les mobilités et la transition écologique.",
-  "realisationsPubliees": false,
+  "accroche": "Je construis des cartes, des bases de données et des outils, et j'automatise les traitements de données géographiques.",
+  "realisationsPubliees": true,
   "email": "paul.goullencourt@yahoo.fr",
   "liens": {
     "github": "https://github.com/paulgllrt",
@@ -11,11 +11,15 @@
     "osm": ""
   },
   "intros": {
-    "realisations": "Une sélection de projets, de la donnée brute au service en production. Les cartes du 30 Day Map Challenge sont rassemblées dans la rubrique [Cartes](/cartes).",
+    "realisations": "Trois projets racontés en détail, de mes stages à SNCF Connect & Tech. Mes cartes du 30 Day Map Challenge sont dans la rubrique [Cartes](/cartes).",
     "contact": "Pour une offre de poste, un projet ou une question de cartographie, écrivez-moi.",
-    "cartes": "30 jours, 30 thèmes, une carte par jour : plus de 1,9 million de vues sur LinkedIn."
+    "cartes": "30 jours, 30 thèmes, une carte par jour : plus de 1,9 million de vues sur LinkedIn.",
+    "osm": {
+      "titre": "OpenStreetMap",
+      "texte": "Je contribue à OpenStreetMap depuis 2023 avec trois comptes : un compte perso, et un compte pour chacun de mes postes, chez Geovelo (aménagements cyclables) puis chez SNCF Connect & Tech (gares et données ferroviaires). Cette page les additionne."
+    }
   },
-  "intro": "Géomaticien · Ingénieur carto web · Nantes",
+  "intro": "",
   "recherche": "À l'écoute d'opportunités (CDI, CDD…) en géomatique, à Nantes.",
   "cvLegende": "CV · recherche un CDI à Nantes",
   "chiffres": [
@@ -48,5 +52,7 @@
   ],
   "apropos_long": "Géomaticien engagé pour la transition écologique, spécialisé dans la cartographie des mobilités douces et alternatives. Je milite pour des outils libres et souverains, de la donnée OpenStreetMap brute jusqu'au rendu vectoriel en production.",
   "accroche_precedente": "Je conçois des fonds de carte vectoriels, de la donnée OSM jusqu'à la production.",
+  "disponibilite": "Disponible",
+  "localisation": "Basé à Nantes, sur site ou en télétravail.",
   "statutCourt": "Ouvert aux opportunités (CDI, CDD…)"
 }

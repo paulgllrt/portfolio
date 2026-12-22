@@ -31,10 +31,8 @@
 
 .carte-details__meta dt {
   padding-top: 0.15rem;
-  font-family: var(--f-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-family: var(--f-body);
+  font-size: 0.875rem;
   color: var(--muted);
 }
 
