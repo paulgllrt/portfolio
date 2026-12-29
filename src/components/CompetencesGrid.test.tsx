@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-import { realisationsPubliees, savoirs } from '../content';
+import { projetsPublies, savoirs } from '../content';
 import { CompetencesGrid } from './CompetencesGrid';
 import { PICTOS_COMPETENCES } from './pictosCompetences';
 
@@ -13,7 +13,7 @@ const rendre = () =>
   );
 
 describe('Grille des compétences', () => {
-  it.runIf(realisationsPubliees)('un outil avec techno mène aux réalisations', () => {
+  it.runIf(projetsPublies)('un outil avec techno mène aux réalisations', () => {
     rendre();
     expect(screen.getByRole('link', { name: /Python/ })).toHaveAttribute(
       'href',
@@ -21,7 +21,7 @@ describe('Grille des compétences', () => {
     );
   });
 
-  it.runIf(!realisationsPubliees)('sans réalisations publiées, aucun lien d’outil', () => {
+  it.runIf(!projetsPublies)('sans fiches projets publiées, aucun lien d’outil', () => {
     rendre();
     expect(screen.queryAllByRole('link')).toEqual([]);
   });

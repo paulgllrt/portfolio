@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom';
+import { projetsPublies } from '../content';
 import './SousNavRealisations.css';
 
 /** Onglets de la rubrique Réalisations : les projets détaillés, OpenStreetMap et le code. */
@@ -7,9 +8,11 @@ export function SousNavRealisations() {
     `sous-nav__lien${isActive ? ' sous-nav__lien--actif' : ''}`;
   return (
     <nav className="sous-nav" aria-label="Réalisations">
-      <NavLink to="/realisations" end className={classe}>
-        Projets
-      </NavLink>
+      {projetsPublies && (
+        <NavLink to="/realisations" end className={classe}>
+          Projets
+        </NavLink>
+      )}
       <NavLink to="/realisations/osm" className={classe}>
         OpenStreetMap
       </NavLink>

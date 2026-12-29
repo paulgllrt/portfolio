@@ -24,6 +24,8 @@ export interface Site {
   email: string;
   /** Faux : rubrique Réalisations masquée (menu, routes, liens), données conservées. */
   realisationsPubliees: boolean;
+  /** Faux : onglet Projets et fiches masqués ; OpenStreetMap et Code restent visibles. */
+  projetsPublies: boolean;
   liens: SiteLiens;
   /** Textes d'introduction des pages (liens au format `[libellé](/chemin)`). */
   intros: {
@@ -270,4 +272,6 @@ export interface Depot {
   description: string;
   /** Slug de la fiche Réalisation liée, s'il y en a une. */
   fiche?: string;
+  /** Présentation publique du projet (conférence, vidéo). */
+  presentation?: { libelle: string; url: string };
 }

@@ -1,6 +1,6 @@
 import { forwardRef, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { realisationsPubliees, type LigneCv } from '../content';
+import { projetsPublies, realisationsPubliees, type LigneCv } from '../content';
 import { CompetencesGrid } from './CompetencesGrid';
 import { DetailEtapes } from './DetailEtapes';
 import { ExperienceList } from './ExperienceList';
@@ -14,9 +14,16 @@ interface LigneSectionProps {
   onFermer: () => void;
 }
 
-/** Sans réalisations publiées, leurs liens sont retirés. */
+/** Pages de la rubrique visibles sans les fiches projets. */
+const HORS_FICHES = ['/realisations/osm', '/realisations/code'];
+
+/** Liens vers des pages masquées (rubrique ou fiches projets) retirés. */
 const liens = <T extends { chemin: string }>(l: T[] | undefined): T[] =>
-  (l ?? []).filter((x) => realisationsPubliees || !x.chemin.startsWith('/realisations'));
+  (l ?? []).filter((x) => {
+    if (!x.chemin.startsWith('/realisations')) return true;
+    if (HORS_FICHES.some((p) => x.chemin.startsWith(p))) return realisationsPubliees;
+    return projetsPublies;
+  });
 
 /** Liste classique : une ligne par élément (intitulé, précision, période). */
 function Liste({ ligne }: { ligne: LigneCv }) {

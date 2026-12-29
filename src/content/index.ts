@@ -10,6 +10,8 @@ import depotsData from './depots.json';
 // Les annotations font vérifier la forme des JSON par TypeScript à la compilation.
 export const site: Site = siteData;
 export const realisationsPubliees = site.realisationsPubliees;
+/** Fiches projets visibles (onglet Projets, liens vers les fiches). */
+export const projetsPublies = realisationsPubliees && site.projetsPublies;
 export const parcours: EtapeParcours[] = parcoursData;
 export const realisations: Realisation[] = realisationsData;
 export const savoirs: Savoir[] = savoirsData;

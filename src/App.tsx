@@ -1,6 +1,6 @@
 import { lazy, type ComponentType } from 'react';
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { realisationsPubliees } from './content';
+import { projetsPublies, realisationsPubliees } from './content';
 import { Layout } from './components/Layout';
 import { NotFound } from './pages/NotFound';
 import { Parcours } from './pages/Parcours';
@@ -24,7 +24,13 @@ export function App() {
           <Route index element={<Parcours />} />
           <Route
             path="realisations"
-            element={realisationsPubliees ? <Realisations /> : <Navigate to="/" replace />}
+            element={
+              projetsPublies ? (
+                <Realisations />
+              ) : (
+                <Navigate to={realisationsPubliees ? '/realisations/osm' : '/'} replace />
+              )
+            }
           />
           <Route
             path="realisations/code"
@@ -36,7 +42,13 @@ export function App() {
           />
           <Route
             path="realisations/:slug"
-            element={realisationsPubliees ? <Realisation /> : <Navigate to="/" replace />}
+            element={
+              projetsPublies ? (
+                <Realisation />
+              ) : (
+                <Navigate to={realisationsPubliees ? '/realisations/osm' : '/'} replace />
+              )
+            }
           />
           <Route path="cartes" element={<Cartes />} />
           <Route path="cartes/:id" element={<Cartes />} />

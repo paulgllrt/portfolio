@@ -6,7 +6,7 @@ import { BandeCartes } from '../components/BandeCartes';
 import { LigneSection } from '../components/LigneSection';
 import { NetworkPlan } from '../components/NetworkPlan';
 import { PageTitle } from '../components/PageTitle';
-import { cv, realisationsPubliees, site } from '../content';
+import { cv, projetsPublies, realisationsPubliees, site } from '../content';
 import { prefersReducedMotion } from '../map/colors';
 import './Parcours.css';
 
@@ -65,7 +65,13 @@ export function Parcours() {
             <p className="parcours__accroche">{site.accroche}</p>
             <p className="parcours__actions">
               <Link
-                to={realisationsPubliees ? '/realisations' : '/cartes'}
+                to={
+                  realisationsPubliees
+                    ? projetsPublies
+                      ? '/realisations'
+                      : '/realisations/osm'
+                    : '/cartes'
+                }
                 className="parcours__bouton"
               >
                 {realisationsPubliees ? 'Voir mes réalisations' : 'Voir mes cartes'}

@@ -4,7 +4,7 @@ import { Carrousel } from './Carrousel';
 import {
   etapeParcours,
   realisations,
-  realisationsPubliees,
+  projetsPublies,
   type EtapeParcours,
   type StationCv,
 } from '../content';
@@ -125,7 +125,7 @@ function EntreeEtape({ station, etape }: { station: StationCv; etape: EtapeParco
             onSurvol={setSurvol}
             onBascule={(puce) => setFixee((f) => (f === puce ? null : puce))}
           />
-          {realisationsPubliees && realisations.some((r) => r.structure === etape.structure) && (
+          {projetsPublies && realisations.some((r) => r.structure === etape.structure) && (
             <div className="experience__liens">
               <Link
                 to={`/realisations?structure=${encodeURIComponent(etape.structure)}`}

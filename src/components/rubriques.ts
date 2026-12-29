@@ -20,7 +20,7 @@ export interface Rubrique {
   sousRubriques?: readonly SousRubrique[];
 }
 
-import { cv, realisationsPubliees } from '../content';
+import { cv, projetsPublies, realisationsPubliees } from '../content';
 
 const TOUTES: readonly Rubrique[] = [
   {
@@ -43,7 +43,7 @@ const TOUTES: readonly Rubrique[] = [
     couleur: '--c-realisations',
     pastille: true,
     sousRubriques: [
-      { label: 'Projets', path: '/realisations' },
+      ...(projetsPublies ? [{ label: 'Projets', path: '/realisations' }] : []),
       { label: 'OpenStreetMap', path: '/realisations/osm' },
       { label: 'Code', path: '/realisations/code' },
     ],

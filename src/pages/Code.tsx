@@ -3,7 +3,7 @@ import { texteBrut } from '../components/documentMeta';
 import { PageTitle } from '../components/PageTitle';
 import { RichText } from '../components/RichText';
 import { SousNavRealisations } from '../components/SousNavRealisations';
-import { depots, realisations, site } from '../content';
+import { depots, projetsPublies, realisations, site } from '../content';
 import './Code.css';
 
 /** Dépôts de code publics, avec un renvoi vers la fiche du projet quand elle existe. */
@@ -19,7 +19,7 @@ export function Code() {
 
       <ul className="code-depots">
         {depots.map((d) => {
-          const fiche = realisations.find((r) => r.slug === d.fiche);
+          const fiche = projetsPublies ? realisations.find((r) => r.slug === d.fiche) : undefined;
           return (
             <li key={d.nom} className="code-depot">
               <p className="code-depot__meta">
@@ -32,6 +32,13 @@ export function Code() {
                 </a>
               </h2>
               <p className="code-depot__description">{d.description}</p>
+              {d.presentation && (
+                <p className="code-depot__fiche">
+                  <a href={d.presentation.url} rel="noopener noreferrer">
+                    {d.presentation.libelle}
+                  </a>
+                </p>
+              )}
               {fiche && (
                 <p className="code-depot__fiche">
                   Le projet : <Link to={`/realisations/${fiche.slug}`}>{fiche.titre}</Link>

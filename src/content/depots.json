@@ -6,7 +6,11 @@
     "langage": "JavaScript · React",
     "licence": "MIT",
     "description": "MapLibre Style Viewer, en version communautaire : une application pour créer, comparer et inspecter des styles MapLibre, avec des exemples OpenMapTiles, Protomaps et Shortbread. Elle fonctionne sans clé API.",
-    "fiche": "style-as-code"
+    "fiche": "style-as-code",
+    "presentation": {
+      "libelle": "Présenté à State of the Map 2026, la conférence mondiale d'OpenStreetMap (vidéo, 15 min)",
+      "url": "https://peertube.openstreetmap.fr/videos/watch/27afac93-466f-45b2-b24c-937e82caff47"
+    }
   },
   {
     "nom": "import-gares-sncf",

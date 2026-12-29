@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { cartes, cv, realisationsPubliees, site } from '../content';
+import { cartes, cv, projetsPublies, realisationsPubliees, site } from '../content';
 import { Parcours } from './Parcours';
 
 // jsdom ne mesure rien : le plan a besoin d'une largeur pour être dessiné.
@@ -38,7 +38,10 @@ describe('Parcours (plan de réseau)', () => {
       screen.getByRole('link', {
         name: realisationsPubliees ? 'Voir mes réalisations' : 'Voir mes cartes',
       }),
-    ).toHaveAttribute('href', realisationsPubliees ? '/realisations' : '/cartes');
+    ).toHaveAttribute(
+      'href',
+      realisationsPubliees ? (projetsPublies ? '/realisations' : '/realisations/osm') : '/cartes',
+    );
     expect(screen.getByRole('button', { name: /Expérience/ })).toHaveAttribute(
       'aria-expanded',
       'true',
@@ -97,7 +100,7 @@ describe('Parcours (plan de réseau)', () => {
     expect(screen.queryByRole('img', { name: /Aperçu du CV/ })).toBeNull();
   });
 
-  it.runIf(realisationsPubliees)(
+  it.runIf(projetsPublies)(
     'garde les captures des puces et ajoute un lien vers les réalisations de SNCF Connect & Tech',
     () => {
       rendre();
@@ -112,12 +115,18 @@ describe('Parcours (plan de réseau)', () => {
     },
   );
 
-  it.runIf(!realisationsPubliees)(
-    'sans réalisations publiées, aucun lien vers /realisations',
+  it.runIf(!projetsPublies)(
+    'sans fiches projets publiées, aucun lien vers une fiche ou la liste des projets',
     () => {
       rendre();
-      const liens = screen.queryAllByRole('link').map((l) => l.getAttribute('href'));
-      expect(liens.filter((h) => h?.startsWith('/realisations'))).toEqual([]);
+      const liens = screen.queryAllByRole('link').map((l) => l.getAttribute('href') ?? '');
+      const versFiches = liens.filter(
+        (h) =>
+          h.startsWith('/realisations') &&
+          !h.startsWith('/realisations/osm') &&
+          !h.startsWith('/realisations/code'),
+      );
+      expect(versFiches).toEqual([]);
     },
   );
 

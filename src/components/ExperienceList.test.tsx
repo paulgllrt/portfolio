@@ -1,7 +1,13 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-import { etapeParcours, realisations, realisationsPubliees, type StationCv } from '../content';
+import {
+  etapeParcours,
+  projetsPublies,
+  realisations,
+  realisationsPubliees,
+  type StationCv,
+} from '../content';
 import { ExperienceList } from './ExperienceList';
 
 const rendre = (stations: StationCv[]) =>
@@ -12,7 +18,7 @@ const rendre = (stations: StationCv[]) =>
   );
 
 describe('ExperienceList', () => {
-  it.runIf(realisationsPubliees)(
+  it.runIf(projetsPublies)(
     'garde les captures liées aux puces et renvoie vers les réalisations',
     () => {
       rendre([{ id: 'sncf', titre: 'SNCF', parcoursId: 'nantes-sncf' }]);

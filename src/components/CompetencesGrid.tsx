@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { realisations, realisationsPubliees, savoirs, type Savoir } from '../content';
+import { projetsPublies, realisations, savoirs, type Savoir } from '../content';
 import { assetUrl } from './assetUrl';
 import { PICTOS_COMPETENCES } from './pictosCompetences';
 import './CompetencesGrid.css';
@@ -14,7 +14,7 @@ const BLOCS = savoirs.reduce<{ bloc: string; savoirs: Savoir[] }[]>((blocs, savo
 
 /** Nombre de réalisations qui utilisent la techno d'un savoir (0 : pas de lien). */
 const nombreRealisations = (savoir: Savoir) =>
-  realisationsPubliees && savoir.techno
+  projetsPublies && savoir.techno
     ? realisations.filter((r) => r.technos.includes(savoir.techno ?? '')).length
     : 0;
 
